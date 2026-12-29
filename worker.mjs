@@ -21,6 +21,10 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// The site's own auth and payment fallbacks (sign-in unavailable without the
+// platform's broker pair, session routes on shipsite_sessions, webhook and
+// fulfillment) live in backend/pay-auth.mjs, imported by worker.mjs below.
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -245,13 +249,28 @@ function json(payload, status = 200) {
   });
 }
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { siteAuthPay, fulfillStripeEvent } from "./backend/pay-auth.mjs";
+
+const httpOk = (r) => r && (r.ok || (r.status >= 300 && r.status < 400));
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform sign-in broker and payment relay (lib/shipsite-auth.mjs and
+    // lib/shipsite-relay.mjs, both read-only kit): they answer the routes
+    // they own only when their bindings are set, and return null otherwise,
+    // so the site's own fallback handlers below keep serving them.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const pathname = new URL(request.url).pathname;
+    if (pathname.startsWith("/api/auth/") || pathname.startsWith("/api/pay/")) return siteAuthPay(request, env);
     if (pathname === "/api/_site/contact" && request.method === "POST") return siteContact(request, env);
     if (pathname === "/api/_site/events" && request.method === "POST") return siteEvent(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
