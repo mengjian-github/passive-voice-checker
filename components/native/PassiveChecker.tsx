@@ -1,0 +1,291 @@
+"use client";
+
+import { useCallback, useMemo, useRef, useState } from "react";
+import { analyzeText, type AnalysisResult, type Finding, type Sentence } from "@/lib/passive-engine";
+import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+
+export type PassiveCheckerStrings = UiStrings;
+
+const SAMPLE =
+  "The report was submitted by the whole team on Friday. Maya approved the budget after the meeting. " +
+  "Mistakes were made during the first pass, and the numbers were checked twice. " +
+  "The client was told about the delay, but no timeline was promised.";
+
+type Props = { t: PassiveCheckerStrings };
+
+/** One passive span rendered inside its sentence. */
+function Marked({ sentence, onPick }: { sentence: Sentence; onPick: (i: number) => void }) {
+  const parts: React.ReactNode[] = [];
+  let cursor = 0;
+  const ordered = [...sentence.findings].sort((a, b) => a.start - b.start);
+  ordered.forEach((f, oi) => {
+    if (f.start > cursor) parts.push(sentence.text.slice(cursor, f.start));
+    parts.push(
+      <mark
+        key={oi}
+        className={f.confidence === "possible" ? "pvc-mark pvc-mark-possible" : "pvc-mark"}
+        data-finding={f.index}
+        onClick={() => onPick(f.index)}
+      >
+        {sentence.text.slice(f.start, f.end)}
+      </mark>
+    );
+    cursor = f.end;
+  });
+  if (cursor < sentence.text.length) parts.push(sentence.text.slice(cursor));
+  return <span className="pvc-sentence">{parts}</span>;
+}
+
+export default function PassiveChecker({ t }: Props) {
+  const [draft, setDraft] = useState("");
+  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+  const [rewrites, setRewrites] = useState<Record<number, string>>({});
+  const [accepted, setAccepted] = useState<Set<number>>(new Set());
+  const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const ready = draft.trim().length > 0;
+
+  const cleanText = useMemo(() => {
+    if (!result) return "";
+    const flags = result.findings
+      .filter((f) => accepted.has(f.index) && (rewrites[f.index] ?? f.rewrite))
+      .map((f) => ({ absStart: f.sentenceStart + f.start, absEnd: f.sentenceStart + f.end, text: rewrites[f.index] ?? f.rewrite }))
+      .sort((a, b) => b.absStart - a.absStart);
+    let out = draft;
+    for (const f of flags) out = out.slice(0, f.absStart) + f.text + out.slice(f.absEnd);
+    return out;
+  }, [result, accepted, rewrites, draft]);
+
+  const pick = useCallback((index: number) => {
+    const el = document.getElementById(`pvc-flag-${index}`);
+    if (el) {
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      el.classList.add("pvc-flag-flash");
+      window.setTimeout(() => el.classList.remove("pvc-flag-flash"), 900);
+    }
+  }, []);
+
+  const onCheck = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!ready) {
+        inputRef.current?.focus();
+        setState("idle");
+        return;
+      }
+      setState("working");
+      setError("");
+      try {
+        const r = analyzeText(draft);
+        setResult(r);
+        setRewrites(Object.fromEntries(r.findings.map((f) => [f.index, f.rewrite])));
+        setAccepted(new Set());
+        setState("success");
+        window.setTimeout(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30);
+      } catch {
+        setResult(null);
+        setState("error");
+        setError(t.errorGeneric);
+      }
+    },
+    [draft, ready, t.errorGeneric]
+  );
+
+  const onChangeDraft = useCallback((v: string) => {
+    setDraft(v);
+    setResult(null);
+    setAccepted(new Set());
+    setRewrites({});
+    setState("idle");
+    setError("");
+  }, []);
+
+  const accept = useCallback((f: Finding) => {
+    setAccepted((prev) => new Set(prev).add(f.index));
+  }, []);
+  const unaccept = useCallback((f: Finding) => {
+    setAccepted((prev) => {
+      const next = new Set(prev);
+      next.delete(f.index);
+      return next;
+    });
+  }, []);
+
+  const onCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(cleanText);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = cleanText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }, [cleanText]);
+
+  const onDownload = useCallback(() => {
+    const blob = new Blob([cleanText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "clean-draft.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [cleanText]);
+
+  const statusText =
+    state === "error"
+      ? error
+      : result
+        ? result.passiveCount === 0
+          ? t.statusNoPassives
+          : formatMessage(t.statusAnalysed, {
+              sentences: formatNumber(result.sentenceCount, "en"),
+              passive: formatNumber(result.passiveCount, "en"),
+              percent: formatNumber(result.percent, "en"),
+            })
+        : state === "idle"
+          ? t.draftHint
+          : "";
+
+  return (
+    <div
+      id="tool"
+      className="pvc-tool"
+      data-capability="passive-voice-checker"
+      data-operation="tool-spec"
+      data-state={state}
+      data-error={state === "error" ? "check_failed" : undefined}
+    >
+      <form onSubmit={onCheck}>
+        <label className="pvc-field-label" htmlFor="pvc-draft">
+          {t.draftLabel}
+        </label>
+        <textarea
+          id="pvc-draft"
+          ref={inputRef}
+          className="pvc-input"
+          data-tool-input="draft"
+          rows={5}
+          value={draft}
+          onChange={(e) => onChangeDraft(e.target.value)}
+          placeholder={t.draftPlaceholder}
+          aria-describedby="pvc-hint"
+        />
+        <p id="pvc-hint" className="pvc-hint">
+          {t.draftHint}
+        </p>
+        <div className="capability-actions pvc-actions">
+          <button
+            type="submit"
+            className="ss-btn ss-primary primary"
+            aria-disabled={!ready}
+            aria-busy={state === "working"}
+            onClick={onCheck}
+          >
+            {ready ? t.checkReady : t.checkNotReady}
+          </button>
+          <button type="button" className="ss-btn ss-secondary" onClick={() => onChangeDraft(SAMPLE)}>
+            {t.sampleLabel}
+          </button>
+        </div>
+        <p className="pvc-status" role="status" aria-live="polite">
+          {statusText}
+        </p>
+      </form>
+
+      <div className="pvc-result" ref={resultRef} data-tool-output>
+        {result ? (
+          <>
+            <div className="pvc-summary">
+              <p className="pvc-percent">
+                <span className="pvc-percent-number">{formatNumber(result.percent, "en")}</span>
+                <span className="pvc-percent-unit">%</span>
+                <span className="pvc-percent-label">{t.summaryLabel}</span>
+              </p>
+              <p className="pvc-summary-line">
+                {formatMessage(t.summaryLine, {
+                  passive: formatNumber(result.passiveCount, "en"),
+                  sentences: formatNumber(result.sentenceCount, "en"),
+                })}
+              </p>
+            </div>
+
+            <h3 className="pvc-sub">{t.markedHeading}</h3>
+            <p className="pvc-legend">{t.markedLegend}</p>
+            <div className="pvc-marked">
+              {result.sentences.map((s) => (
+                <p key={s.index}>
+                  <Marked sentence={s} onPick={pick} />
+                </p>
+              ))}
+            </div>
+
+            <h3 className="pvc-sub">{t.flagsHeading}</h3>
+            {result.findings.length === 0 ? (
+              <p className="pvc-empty-note">{t.reasonNone}</p>
+            ) : (
+              <ol className="pvc-flags">
+                {result.findings.map((f) => (
+                  <li key={f.index} id={`pvc-flag-${f.index}`} className={accepted.has(f.index) ? "pvc-flag pvc-flag-used" : "pvc-flag"}>
+                    <p className="pvc-flag-quote">
+                      <span className="pvc-flag-span">{draft.slice(f.sentenceStart + f.start, f.sentenceStart + f.end)}</span>
+                      <span className={`pvc-flag-conf pvc-flag-conf-${f.confidence}`}>
+                        {f.confidence === "likely" ? t.confidenceLikely : t.confidencePossible}
+                      </span>
+                    </p>
+                    <p className="pvc-flag-reason">{f.reason}</p>
+                    <label className="pvc-rewrite-label" htmlFor={`pvc-rewrite-${f.index}`}>
+                      {t.rewriteLabel}
+                    </label>
+                    <div className="pvc-rewrite-row">
+                      <input
+                        id={`pvc-rewrite-${f.index}`}
+                        className="pvc-input pvc-rewrite-input"
+                        type="text"
+                        value={rewrites[f.index] ?? f.rewrite}
+                        aria-label={t.rewriteEditLabel}
+                        onChange={(e) => setRewrites((prev) => ({ ...prev, [f.index]: e.target.value }))}
+                      />
+                      {accepted.has(f.index) ? (
+                        <button type="button" className="ss-btn ss-secondary" onClick={() => unaccept(f)}>
+                          {t.acceptedLabel}
+                        </button>
+                      ) : (
+                        <button type="button" className="ss-btn ss-secondary" onClick={() => accept(f)}>
+                          {t.acceptLabel}
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            <h3 className="pvc-sub">{t.cleanHeading}</h3>
+            <p className="pvc-legend">{t.cleanHint}</p>
+            <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} />
+            <div className="pvc-export">
+              <button type="button" className="ss-btn ss-primary" onClick={onCopy}>
+                {copied ? t.copiedLabel : t.copyLabel}
+              </button>
+              <button type="button" className="ss-btn ss-secondary" onClick={onDownload}>
+                {t.downloadLabel}
+              </button>
+              <button type="button" className="ss-btn ss-text" onClick={() => onChangeDraft("")}>
+                {t.resetLabel}
+              </button>
+            </div>
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}

@@ -196,12 +196,64 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// The contact form's store (owner-accounts.md): one row per message kept in
+// this site's own D1 database, bound as DB.
+async function siteContact(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, error: "bad_request" }, 400); }
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  const name = String(body?.name ?? "").trim();
+  const path = String(body?.path ?? "/contact/").slice(0, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ ok: false, error: "invalid_email" }, 400);
+  if (message.length < 1 || message.length > 10000) return json({ ok: false, error: "invalid_message" }, 400);
+  if (!env.DB) return json({ ok: false, error: "not_configured" }, 503);
+  try {
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, name, email, message, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, path, name.slice(0, 200), email, message, new Date().toISOString()).run();
+    return json({ ok: true, id });
+  } catch (error) {
+    console.error("contact store failed", error);
+    return json({ ok: false, error: "store_failed" }, 500);
+  }
+}
+
+// The kit's aggregate events: name + path + props only in aggregate mode;
+// no sid, attempt_id or checkout reference is retained.
+async function siteEvent(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: true }, 204); }
+  const name = String(body?.name ?? "").slice(0, 80);
+  const path = String(body?.path ?? "").slice(0, 300);
+  if (!name || !env.DB) return json({ ok: true }, 204);
+  const props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
+  for (const key of ["sid", "attempt_id", "checkout_reference"]) delete props[key];
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)",
+    ).bind(crypto.randomUUID(), name, path, JSON.stringify(props), new Date().toISOString()).run();
+  } catch { /* analytics never blocks the page. */ }
+  return json({ ok: true });
+}
+
+function json(payload, status = 200) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/_site/contact" && request.method === "POST") return siteContact(request, env);
+    if (pathname === "/api/_site/events" && request.method === "POST") return siteEvent(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

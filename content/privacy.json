@@ -30,6 +30,11 @@
       "id": "changes-and-contact",
       "title": "Changes and contact",
       "body": "If this policy changes in a way that matters, the change is noted on this page with its date. Last updated: 2026-12-29. Questions about privacy go through the [contact form](/contact/). The [terms of use](/terms/) describe what the site promises about its service."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

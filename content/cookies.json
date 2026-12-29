@@ -1,36 +1,25 @@
 {
-  "title": "Cookie Notice – Passive Voice Checker",
-  "description": "Passive Voice Checker sets no tracking cookies and runs no ad or analytics scripts. What cookies, if any, the site uses, in one short notice.",
-  "h1": "Cookie Notice – Passive Voice Checker",
-  "heroText": "This site sets no tracking cookies and runs no advertising or analytics scripts, so there is no consent banner to click through. This page explains the details.",
-  "ctas": [
-    {
-      "label": "Back to the checker",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Passive Voice Checker",
+  "description": "Cookie Policy for Passive Voice Checker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Passive Voice Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-the-site-uses",
-      "title": "What this site uses instead",
-      "body": "None of the checker's work involves cookies: your text is analysed in your browser and the results live in the page in front of you. If you close the tab, the text and results are gone. The site stores nothing about you that a cookie notice would normally disclose."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "hosting-and-cookies",
-      "title": "Hosting and cookies",
-      "body": "The hosting provider that serves these pages may set strictly technical cookies or similar records needed to deliver the site and protect it from abuse. These are not used to track you across sites. For the full data picture, see the [privacy policy](/privacy/); for questions, use the [contact form](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Notice – Passive Voice Checker",
-    "url": "https://passivevoicechecker.org/cookies/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Passive Voice Checker",
-      "url": "https://passivevoicechecker.org/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-29"
   }
 }

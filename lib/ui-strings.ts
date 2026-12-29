@@ -10,15 +10,40 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  toolTitle: "Passive voice checker",
+  draftLabel: "Your draft",
+  draftPlaceholder: "Paste the draft you want checked. Nothing leaves your browser.",
+  draftHint: "English text. Nothing is uploaded — the check runs entirely on this page.",
+  checkReady: "Check my draft",
+  checkNotReady: "Write or paste a draft to check",
+  sampleLabel: "Try a sample",
+  clearLabel: "Clear",
+  statusAnalysed: "Checked {sentences} sentences — {passive} passive, {percent}% of the draft.",
+  statusEmpty: "No draft to check yet.",
+  statusNoPassives: "No passive constructions found — this draft reads in the active voice.",
+  summaryLabel: "Passive share",
+  summaryLine: "{passive} passive of {sentences} sentences",
+  markedHeading: "Marked draft",
+  markedLegend: "Amber marks a likely passive; a dotted mark means the participle may be an adjective.",
+  flagsHeading: "Passive verbs found",
+  reasonNone: "Nothing to rewrite — every sentence reads in the active voice.",
+  rewriteLabel: "Suggested rewrite",
+  rewriteEditLabel: "Edit the rewrite before accepting it",
+  acceptLabel: "Use rewrite",
+  acceptedLabel: "Used",
+  cleanHeading: "Clean draft",
+  cleanHint: "Your draft with every rewrite you accepted applied.",
+  copyLabel: "Copy clean draft",
+  copiedLabel: "Copied",
+  downloadLabel: "Download .txt",
+  resetLabel: "Start over",
+  confidenceLikely: "Likely passive",
+  confidencePossible: "Possible passive",
+  resultHeading: "Result",
+  errorGeneric: "Something went wrong while checking. Your draft is unchanged — try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
