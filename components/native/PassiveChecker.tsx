@@ -229,7 +229,12 @@ export default function PassiveChecker({ t }: Props) {
           >
             {ready ? t.checkReady : t.checkNotReady}
           </button>
-          <button type="button" className="ss-btn ss-secondary" onClick={onTrySample}>
+          <button
+            type="button"
+            className="ss-btn ss-secondary"
+            data-shipsite-example=""
+            onClick={onTrySample}
+          >
             {t.sampleLabel}
           </button>
           {undoDraft !== null ? (
@@ -240,6 +245,9 @@ export default function PassiveChecker({ t }: Props) {
         </div>
         <p className="pvc-status" role="status" aria-live="polite">
           {statusText}
+        </p>
+        <p className="pvc-credit" data-shipsite-example-credit="">
+          {t.sampleCredit}
         </p>
       </form>
 
