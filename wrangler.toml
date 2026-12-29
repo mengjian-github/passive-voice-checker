@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_b6966d65-7eb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b6966d65-7eb-passive-voice-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -44,6 +45,7 @@ database_name = "passivevoicechecker-preview"
 database_id = "612558bc-620a-438f-843d-d2b972319648"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_b6966d65-7eb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b6966d65-7eb-passive-voice-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -69,5 +71,6 @@ database_name = "passivevoicechecker-production"
 database_id = "d97ed6cb-55fe-414d-a327-7a240f348c5d"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_b6966d65-7eb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b6966d65-7eb-passive-voice-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

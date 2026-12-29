@@ -119,6 +119,11 @@
   margin-top: 0.25rem;
 }
 
+/* One group of actions, one control height */
+.pvc-actions > .ss-btn {
+  min-height: 52px;
+}
+
 .pvc-btn-primary {
   font: inherit;
   font-weight: 700;
@@ -199,8 +204,8 @@
   padding: 1.5rem 1.5rem 1.25rem;
 }
 .pvc-result {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
 }
 
 .pvc-score {
@@ -411,8 +416,8 @@ button.ss-primary:active,
 .pvc-input::placeholder { color: #4B5D7D; opacity: 1; }
 .pvc-input:hover { border-color: #12294E; }
 .pvc-input:focus-visible { outline: 3px solid #E9A23B; outline-offset: 2px; border-color: #12294E; }
-textarea.pvc-input { min-height: 8.5rem; resize: vertical; }
-.pvc-hint { margin: 0.35rem 0 0.85rem; color: #3A4A68; font-size: 0.92rem; line-height: 1.45; }
+textarea.pvc-input { min-height: 5.5rem; resize: vertical; }
+.pvc-hint { margin: 0.35rem 0 0.45rem; color: #3A4A68; font-size: 0.92rem; line-height: 1.45; }
 .pvc-tool .pvc-status { margin-top: 0.6rem; color: #1C2A44; font-size: 0.95rem; }
 button.ss-text, button.ss-text:visited {
   background: transparent;
@@ -435,37 +440,37 @@ button.ss-text:focus-visible { outline: 3px solid #12294E; outline-offset: 2px; 
 .pvc-result-body { margin-top: 0.5rem; color: #1C2A44; animation: pvc-arrive 180ms ease-out; }
 @keyframes pvc-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pvc-result-body { animation: none; } }
-.pvc-summary { margin-bottom: 1.1rem; }
+.pvc-summary { margin-bottom: 0.7rem; }
 .pvc-percent { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
-.pvc-percent-number { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #12294E; }
-.pvc-percent-unit { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: #12294E; }
+.pvc-percent-number { font-size: clamp(2.2rem, 4vw, 2.6rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #12294E; }
+.pvc-percent-unit { font-size: clamp(1.3rem, 2.5vw, 1.6rem); font-weight: 700; color: #12294E; }
 .pvc-percent-label { font-size: 1.05rem; font-weight: 600; color: #1C2A44; margin-left: 0.35rem; }
 .pvc-summary-line { margin: 0.3rem 0 0; color: #2C3D5C; font-variant-numeric: tabular-nums; }
 .pvc-sample-tag { display: inline-block; margin: 0.5rem 0 0; padding: 0.2rem 0.6rem; background: #EFE6D2; color: #1C2A44; border-radius: 6px; font-size: 0.85rem; }
-.pvc-sub { margin: 1.25rem 0 0.3rem; font-size: 1.15rem; font-weight: 700; color: #12294E; }
-.pvc-legend { margin: 0 0 0.6rem; color: #3A4A68; font-size: 0.92rem; }
-.pvc-marked { background: #FFFFFF; border-radius: 10px; padding: 1rem 1.1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.pvc-sub { margin: 0.6rem 0 0.2rem; font-size: 1.15rem; font-weight: 700; color: #12294E; }
+.pvc-legend { margin: 0 0 0.4rem; color: #3A4A68; font-size: 0.92rem; }
+.pvc-marked { background: #FFFFFF; border-radius: 10px; padding: 0.7rem 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
 .pvc-marked p { margin: 0 0 0.6rem; max-width: none; }
 .pvc-marked p:last-child { margin-bottom: 0; }
 .pvc-mark { background: #F6D58E; color: #1C2A44; padding: 0.05rem 0.18rem; border-radius: 4px; cursor: pointer; }
 .pvc-mark:hover { background: #EEC266; }
 .pvc-mark-possible { background: #FBF0D2; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.pvc-flags { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
-.pvc-flag { background: #F2ECDE; border-radius: 10px; padding: 0.85rem 1rem; min-width: 0; }
+.pvc-flags { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.pvc-flag { background: #F2ECDE; border-radius: 10px; padding: 0.6rem 0.8rem; min-width: 0; }
 .pvc-flag-used { background: #E4EFE6; }
 .pvc-flag-flash { outline: 3px solid #E9A23B; outline-offset: 2px; }
 .pvc-flag-quote { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
 .pvc-flag-span { font-weight: 700; color: #12294E; overflow-wrap: anywhere; }
 .pvc-flag-conf { font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 0.12rem 0.6rem; background: #F6D58E; color: #1C2A44; }
 .pvc-flag-conf-possible { background: #E6DEC9; color: #2C3D5C; }
-.pvc-flag-reason { margin: 0.4rem 0 0.65rem; line-height: 1.5; color: #1C2A44; }
-.pvc-rewrite-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: #1C2A44; }
+.pvc-flag-reason { margin: 0.3rem 0 0.45rem; line-height: 1.4; color: #1C2A44; }
+.pvc-rewrite-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: #1C2A44; }
 .pvc-rewrite-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; align-items: stretch; }
 .pvc-rewrite-row .ss-btn { min-height: 44px; }
 .pvc-rewrite-input { min-height: 44px; background: #FFFFFF; }
 .pvc-empty-note { color: #2C3D5C; margin: 0.25rem 0 0.5rem; }
-.pvc-clean { margin-top: 0.35rem; background: #FFFFFF; }
-.pvc-export { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.85rem; }
+.pvc-clean { margin-top: 0.3rem; background: #FFFFFF; min-height: 3.5rem; }
+.pvc-export { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.4rem; }
 .pvc-tool .ss-btn.ss-secondary { background: #FBF7EC; color: #12294E; border: 2px solid #12294E; }
 .pvc-tool .ss-btn.ss-secondary:hover { background: #EFE6D2; }
 

@@ -211,7 +211,7 @@ export default function PassiveChecker({ t }: Props) {
           ref={inputRef}
           className="pvc-input"
           data-tool-input="draft"
-          rows={5}
+          rows={3}
           value={draft}
           onChange={(e) => onChangeDraft(e.target.value)}
           placeholder={t.draftPlaceholder}
@@ -329,7 +329,7 @@ export default function PassiveChecker({ t }: Props) {
             <h3 className="pvc-sub">{t.cleanHeading}</h3>
             <p className="pvc-legend">{t.cleanHint}</p>
             <div data-tool-output={result.findings.length === 0 ? "" : undefined}>
-              <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} />
+              <textarea className="pvc-input pvc-clean" rows={2} readOnly value={cleanText} aria-label={t.cleanHeading} />
             </div>
             <div className="pvc-export">
               <button type="button" className="ss-btn ss-primary" onClick={onCopy}>
