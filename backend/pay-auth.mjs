@@ -142,7 +142,7 @@ async function handleLogout(request, env) {
 function signInUnavailable(request) {
   const target = "/?sign_in=google_auth_not_configured";
   if (isBrowserNavigation(request)) return Response.redirect(new URL(target, request.url).href, 303);
-  return json({ error: "sign_in_unavailable" }, 409);
+  return json({ error: "google_auth_not_configured" }, 409);
 }
 
 // Site fallback for the auth routes the bound module does not claim.

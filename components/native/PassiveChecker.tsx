@@ -335,7 +335,7 @@ export default function PassiveChecker({ t }: Props) {
               <button type="button" className="ss-btn ss-primary" onClick={onCopy}>
                 {copied ? t.copiedLabel : t.copyLabel}
               </button>
-              <button type="button" className="ss-btn ss-secondary" onClick={onDownload}>
+              <button type="button" className="ss-btn ss-secondary" data-shipsite-export="txt" onClick={onDownload}>
                 {t.downloadLabel}
               </button>
               <button type="button" className="ss-btn ss-text" onClick={() => onChangeDraft("")}>
