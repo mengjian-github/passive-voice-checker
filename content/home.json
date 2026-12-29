@@ -1,0 +1,501 @@
+{
+  "title": "Passive Voice Checker – Free, Local, No Sign-Up",
+  "description": "Paste a draft into this free passive voice checker. It marks likely passive verbs in place, explains each one, offers an editable active rewrite, and exports clean text.",
+  "h1": "Passive voice checker",
+  "heroText": "Paste a draft and every likely passive verb is marked in place, with a short explanation of the pattern it matched and an active rewrite you can edit before you accept it. The tool is free, there is no sign-up, and there is no paid plan.",
+  "ctas": [
+    {
+      "label": "Check my draft",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read how the check works",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "The check reads the text you paste, marks each verb span that fits a passive pattern and explains why it was marked. Nothing in your draft is rewritten until you accept a change.",
+      "steps": [
+        {
+          "title": "Paste or load the sample",
+          "body": "The text box starts empty. Paste plain text into it, or load the sample draft to see how a marked sentence looks."
+        },
+        {
+          "title": "Read each flag in place",
+          "body": "Every marked span carries a short explanation of the pattern it matched, and you can step through the flags from the keyboard."
+        },
+        {
+          "title": "Compare, accept, edit",
+          "body": "The original sentence and the rewritten sentence sit side by side. Accept a rewrite, reject it, undo an earlier decision, or edit the rewrite before you accept it."
+        },
+        {
+          "title": "Export clean text",
+          "body": "Copy the corrected text or download it as a .txt file. The export carries no highlights, notes or other markup."
+        },
+        {
+          "title": "Start over",
+          "body": "Reset clears the box and every flag with it, so the next draft begins from an empty state."
+        }
+      ]
+    },
+    {
+      "id": "what-it-flags",
+      "title": "What the check looks for",
+      "body": "A passive verb is a form of be or get followed by a past participle, the shape [Cambridge Dictionary's get passive page](https://dictionary.cambridge.org/us/grammar/british-grammar/get-passive) describes. The agent, the person or thing doing the action, may follow in a by-phrase or be left out.",
+      "table": {
+        "caption": "Passive patterns and the sentences they come from",
+        "columns": [
+          "Pattern",
+          "Example",
+          "Source"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "be + regular past participle",
+              "The grizzly was humiliated by the bobcat.",
+              "Montana State University Writing Center"
+            ],
+            "status": "working",
+            "recordKey": "pattern-be-regular",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html"
+          },
+          {
+            "cells": [
+              "be + irregular past participle",
+              "The kite was flown by John.",
+              "Montana State University Writing Center"
+            ],
+            "status": "working",
+            "recordKey": "pattern-be-irregular",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html"
+          },
+          {
+            "cells": [
+              "modal verb + be + past participle",
+              "Her dog will be walked.",
+              "Montana State University Writing Center"
+            ],
+            "status": "working",
+            "recordKey": "pattern-modal",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html"
+          },
+          {
+            "cells": [
+              "progressive passive: is being + past participle",
+              "A meal is being cooked by me.",
+              "Montana State University Writing Center"
+            ],
+            "status": "working",
+            "recordKey": "pattern-progressive",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html"
+          },
+          {
+            "cells": [
+              "get + past participle",
+              "The whole town got snowed in.",
+              "Cambridge Dictionary grammar"
+            ],
+            "status": "working",
+            "recordKey": "pattern-get",
+            "evidenceRefs": [
+              "ev_402"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://dictionary.cambridge.org/us/grammar/british-grammar/get-passive"
+          },
+          {
+            "cells": [
+              "passive with no agent",
+              "The money was lost.",
+              "Montana State University Writing Center"
+            ],
+            "status": "working",
+            "recordKey": "pattern-agentless",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "flag-types",
+      "title": "The shapes a passive takes",
+      "body": "Every passive voice sentence pairs an auxiliary verb with a past participle, but the pairing arrives in several shapes. The explanation on each flag names the shape it matched, so you always know what you are accepting.",
+      "items": [
+        {
+          "title": "Simple passive",
+          "body": "A be verb in any tense plus a participle: \"was approved\", \"is stored\". The auxiliary carries the tense and the participle carries the action."
+        },
+        {
+          "title": "Modal verb passive",
+          "body": "A modal verb sits in front of be: \"will be walked\", \"should be reviewed\", \"can be roasted\". The rewrite keeps the modal, so intention survives the change."
+        },
+        {
+          "title": "Present perfect passive",
+          "body": "\"It has been sent\" stacks two auxiliaries before the participle. The perfect tense means the action already happened, and the rewrite keeps that timing."
+        },
+        {
+          "title": "Progressive passive",
+          "body": "\"A meal is being cooked\" uses be plus being plus a participle. The action is still running as the sentence is spoken, and the rewrite preserves it."
+        },
+        {
+          "title": "Get-passive",
+          "body": "Spoken English often swaps get for be: \"the whole town got snowed in\". It marks the same way, with a plain-English note about the informal register."
+        },
+        {
+          "title": "Agent present or absent",
+          "body": "A by-phrase names who acted: \"approved by Maya\". Where no by-phrase exists, the explanation says so and never invents a subject for you."
+        }
+      ]
+    },
+    {
+      "id": "what-stays-alone",
+      "title": "Sentences the check leaves alone",
+      "body": "Not every be verb is passive, so the check looks at what follows the verb before it marks anything. These sentences are left exactly as written.",
+      "items": [
+        {
+          "title": "Maya wrote it.",
+          "body": "A simple past verb with no be form and no past participle after it."
+        },
+        {
+          "title": "She is happy.",
+          "body": "Here be is followed by an adjective, so the sentence describes a state rather than an action done to the subject."
+        },
+        {
+          "title": "They are running.",
+          "body": "This is progressive but active: the subject is doing the running, and running is not a past participle."
+        },
+        {
+          "title": "They are students.",
+          "body": "Be is followed by a noun, so there is no verb phrase to mark."
+        },
+        {
+          "title": "The results were surprising.",
+          "body": "The word after be is a present participle, not a past participle, so nothing is marked."
+        }
+      ]
+    },
+    {
+      "id": "rewrite-rules",
+      "title": "How a rewrite is built",
+      "body": "Each rewrite is built from the sentence you wrote rather than from a stock template.",
+      "items": [
+        {
+          "title": "The by-phrase becomes the subject",
+          "body": "When a by-phrase names the agent, the rewrite moves it in front of the verb and puts the old subject after it."
+        },
+        {
+          "title": "Tense and modality carry over",
+          "body": "A past passive becomes a past active verb, a perfect passive stays perfect, and a modal stays modal: \"Her dog will be walked.\" becomes \"Someone will walk her dog.\""
+        }
+      ]
+    },
+    {
+      "id": "false-positives",
+      "title": "How the check avoids false positives",
+      "body": "A checker that marks every be verb buries the real passives in noise, so the engine tests what follows each auxiliary verb before it flags anything. The pattern list and a lexicon of irregular past participles are tuned against sentences that must not be marked.",
+      "items": [
+        {
+          "title": "Adjectives after be",
+          "body": "\"She is happy\" stays unmarked because an adjective follows be. Describing a state is not describing an action done to the subject."
+        },
+        {
+          "title": "Present participles",
+          "body": "\"They are running\" keeps its active meaning because running is a present participle. Only a past participle after be makes a passive shape."
+        },
+        {
+          "title": "Nouns after be",
+          "body": "\"They are students\" has no verb phrase to mark. Be plus a noun is a definition, not a passive."
+        },
+        {
+          "title": "Irregular forms",
+          "body": "\"The kite was flown by John\" is caught even though flown does not end in -ed, because the lexicon lists irregular participles such as flown, sent and written."
+        },
+        {
+          "title": "Look-alike participles",
+          "body": "A word such as \"tired\" after be can read either way. When a look-alike matches, the explanation names the pattern, and you decide whether it truly acts on the subject."
+        }
+      ]
+    },
+    {
+      "id": "examples-and-limits",
+      "title": "Worked example and limits",
+      "body": "A rewrite keeps the tense and the meaning of the sentence, and it never supplies an agent the draft does not name.",
+      "items": [
+        {
+          "title": "Pattern matching, not a full parse",
+          "body": "The check uses grammar patterns and a list of irregular past participles, so it can miss a passive built with an unusual verb form."
+        },
+        {
+          "title": "Participles used as adjectives",
+          "body": "A word such as \"tired\" after be can look like a passive verb. The explanation names the pattern that matched, so read it before you accept."
+        },
+        {
+          "title": "Two passives in one sentence",
+          "body": "In \"certain works may be chosen to be kept\", each passive verb gets its own flag and its own decision."
+        },
+        {
+          "title": "Only the verb span is marked",
+          "body": "A long sentence with one passive keeps the rest of its wording, because the check marks the verb span rather than the whole sentence."
+        },
+        {
+          "title": "Plain text only",
+          "body": "The tool takes pasted plain text and does not open documents, PDFs or formatted files. The [terms of use](/terms/) describe acceptable use."
+        }
+      ],
+      "steps": [
+        {
+          "title": "The draft was approved by Maya.",
+          "body": "The span was approved is marked, and the by-phrase names the agent. The rewrite reads \"Maya approved the draft.\""
+        },
+        {
+          "title": "The draft was not approved by Maya.",
+          "body": "The rewrite reads \"Maya did not approve the draft.\", so the negation and the past tense both survive."
+        },
+        {
+          "title": "It has been sent.",
+          "body": "The span has been sent is marked and the explanation says no agent is named. No subject is invented: if you know who sent it, add it yourself."
+        }
+      ]
+    },
+    {
+      "id": "review-workflow",
+      "title": "Revising a whole draft",
+      "body": "One sentence at a time beats one click for a whole page, and the tool is built around that order. A draft of any length goes through the same pass.",
+      "steps": [
+        {
+          "title": "Paste the whole draft at once",
+          "body": "Paragraph breaks are preserved, and every flagged sentence across the draft is queued in the order it appears."
+        },
+        {
+          "title": "Work from the first flag down",
+          "body": "Reading in order keeps your argument in your head, and the keyboard moves you between flags without lifting your hands from the page."
+        },
+        {
+          "title": "Decide each sentence on its own",
+          "body": "Accept where the actor should stand in front, reject where the passive carries the meaning, and edit a rewrite when the suggested wording is close but not yours."
+        },
+        {
+          "title": "Export and keep working",
+          "body": "Copy the corrected draft or save the .txt, then return to your document and paste it in place of the original."
+        },
+        {
+          "title": "Re-check after further edits",
+          "body": "Any new sentence can introduce a new passive, so run the check again after your next round of edits before you submit."
+        }
+      ]
+    },
+    {
+      "id": "scientific-writing",
+      "title": "Passive voice in scientific writing",
+      "body": "Passive voice has long been the habit in research writing, and the argument about it is still running. Duke's [scientific writing resource](https://sites.duke.edu/scientificwriting/passive-voice-in-scientific-writing) traces the habit and sets out both sides.",
+      "items": [
+        {
+          "title": "Where the habit came from",
+          "body": "First-person pronouns began to disappear from American scientific writing in the 1920s, when an impersonal style took over."
+        },
+        {
+          "title": "Why it costs clarity",
+          "body": "Duke argues that active voice is usually shorter and clearer, that passive voice can leave the actor ambiguous, and that it invites phrases such as \"the DNA was then subjected to qPCR analysis\"."
+        },
+        {
+          "title": "Carrier verbs and abstract nouns",
+          "body": "Passive sentences tempt writers into colourless verbs carrying nouns: \"regular inspections of the burners were not carried out\" instead of \"we did not inspect the burners regularly\"."
+        },
+        {
+          "title": "An absurd example",
+          "body": "\"The test tube was carefully smelled.\" shows how far an impersonal habit can go."
+        },
+        {
+          "title": "The convention is changing",
+          "body": "[Montana State's writing center](https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html) notes that active voice is now commonly accepted in scientific journals: \"We performed the experiment and recorded the results.\""
+        }
+      ]
+    },
+    {
+      "id": "when-to-keep-passive",
+      "title": "When passive is the right choice",
+      "body": "Passive voice is not a grammatical error, and a flag is not an instruction to change the sentence. These are the cases where the passive earns its place.",
+      "items": [
+        {
+          "title": "The agent is unknown or unimportant",
+          "body": "[Montana State's guide](https://www.montana.edu/writingcenter/writing_resources/active-and-passive-voice.html) gives \"Eventually the theater was destroyed.\" as the more concise choice when the construction crew does not matter."
+        },
+        {
+          "title": "The sentence needs its focus",
+          "body": "Putting the thing acted on first can tie two sentences together, as in \"Butternut squash ... can be roasted, grilled, or even fried.\""
+        },
+        {
+          "title": "A vague it is not a subject",
+          "body": "\"It is believed that this new method is safer.\" hides who believes it, so naming the believer is a real improvement."
+        },
+        {
+          "title": "Decide on purpose",
+          "body": "Keep the passive where it serves the sentence, and rewrite where the reader needs to see who acted."
+        }
+      ]
+    },
+    {
+      "id": "where-your-text-stays",
+      "title": "Where your text stays",
+      "body": "The check runs in your browser, and the page sets no advertising or tracking cookies. The [privacy policy](/privacy/) says what the page keeps.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "Detection, the rewrite preview, your decisions and the export all happen on your own device."
+        },
+        {
+          "title": "No record of your draft",
+          "body": "The site keeps no copy of what you paste and does not replay the editor."
+        }
+      ]
+    },
+    {
+      "id": "check-your-draft",
+      "title": "Check your draft now",
+      "body": "Paste a draft into the box at the top of this page and read the flags one by one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the checker also fix grammar, spelling or punctuation?",
+      "answer": "No. It looks for passive verb spans and offers active rewrites for them. Spelling, punctuation, word choice and the rest of your grammar are outside what it does, so run the draft through your usual proofreader as well."
+    },
+    {
+      "question": "Can I use it on a phone?",
+      "answer": "Yes. The check runs in a browser, so a phone works as well as a desktop, with the same paste, review and export."
+    },
+    {
+      "question": "What happens to my flags if I edit the draft?",
+      "answer": "They stop applying. As soon as the text changes, earlier results and any file you downloaded from them are out of date, and you run the check again on the new text."
+    },
+    {
+      "question": "Does it mark a passive inside a subordinate clause?",
+      "answer": "Yes. The check reads the whole text, so a clause such as \"While the oranges were juiced by Ed, Kita sliced bread.\" is marked at the passive verb inside its first clause."
+    },
+    {
+      "question": "What if it marks something that is not passive, or misses one?",
+      "answer": "Reject the flag and the sentence stays as you wrote it. If a pattern keeps misfiring, send the sentence through the [contact page](/contact/) with the text you pasted and the result you expected."
+    },
+    {
+      "question": "Is this checker affiliated with Grammarly or other writing tools?",
+      "answer": "No. Passive Voice Checker is an independent site. It is not affiliated with, sponsored by or endorsed by Grammarly or any other writing tool it names."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. There is no app, extension or plug-in to install. Open the page, paste your text and read the flags."
+    },
+    {
+      "question": "Does it rewrite a whole paragraph in one click?",
+      "answer": "No. It marks passive spans and offers a rewrite for each one. A paragraph is not rewritten automatically, because a missing agent cannot be guessed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Passive Voice Checker",
+        "url": "https://passivevoicechecker.org/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "A free browser-based tool that marks likely passive verb spans in pasted text, explains each one, offers editable active rewrites and exports clean text."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the checker also fix grammar, spelling or punctuation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It looks for passive verb spans and offers active rewrites for them. Spelling, punctuation, word choice and the rest of your grammar are outside what it does, so run the draft through your usual proofreader as well."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The check runs in a browser, so a phone works as well as a desktop, with the same paste, review and export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my flags if I edit the draft?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They stop applying. As soon as the text changes, earlier results and any file you downloaded from them are out of date, and you run the check again on the new text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it mark a passive inside a subordinate clause?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The check reads the whole text, so a clause such as \"While the oranges were juiced by Ed, Kita sliced bread.\" is marked at the passive verb inside its first clause."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if it marks something that is not passive, or misses one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reject the flag and the sentence stays as you wrote it. If a pattern keeps misfiring, send the sentence through the contact page with the text you pasted and the result you expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this checker affiliated with Grammarly or other writing tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Passive Voice Checker is an independent site. It is not affiliated with, sponsored by or endorsed by Grammarly or any other writing tool it names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no app, extension or plug-in to install. Open the page, paste your text and read the flags."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it rewrite a whole paragraph in one click?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It marks passive spans and offers a rewrite for each one. A paragraph is not rewritten automatically, because a missing agent cannot be guessed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

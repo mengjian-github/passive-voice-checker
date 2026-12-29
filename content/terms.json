@@ -1,0 +1,51 @@
+{
+  "title": "Terms of Use – Passive Voice Checker",
+  "description": "Terms of use for Passive Voice Checker: free to use, provided as is, no warranties. What you may do with the tool and its output, in plain language.",
+  "h1": "Terms of Use – Passive Voice Checker",
+  "heroText": "These terms cover your use of Passive Voice Checker. In plain language: the tool is free, it works on the text you paste, and you are responsible for what you do with its suggestions. Last updated: 2026-12-29.",
+  "ctas": [
+    {
+      "label": "Use the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "Passive Voice Checker is a browser-based tool that highlights likely passive constructions — sentences built with an auxiliary verb and a past participle, including get-passives like \"got rejected\" and present perfect forms like \"has been sent\" — and offers editable rewrites toward active voice. It is a pattern-based checker with known limits, described on the [home page](/); it can be wrong in both directions, and every suggestion is yours to judge."
+    },
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may use the tool for any text you have the right to process, free of charge, with no account. You may not attempt to break the site, scrape it at scale, or present it as your own product. The name Passive Voice Checker and this site are independent and not affiliated with, endorsed by, or connected to any commercial writing-software company."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided \"as is\" and \"as available\", without warranties of any kind. Passive constructions are misdetected sometimes; rewrites can be awkward or wrong. Do not rely on the tool where a mistake would hurt you — review every change before you use the text, especially in work with legal, academic, or commercial consequences."
+    },
+    {
+      "id": "your-content-and-output",
+      "title": "Your text and your output",
+      "body": "You keep all rights to the text you paste and the rewrites you accept. Since the tool runs in your browser and nothing is stored server-side, the site holds no copies of either. See the [privacy policy](/privacy/) for the data side of this."
+    },
+    {
+      "id": "changes-and-liability",
+      "title": "Changes and liability",
+      "body": "These terms may change; the current version always lives on this page with its update date. To the maximum extent the law allows, the site's operator is not liable for damages arising from use of the tool or reliance on its output. Questions about these terms go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use – Passive Voice Checker",
+    "url": "https://passivevoicechecker.org/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passive Voice Checker",
+      "url": "https://passivevoicechecker.org/"
+    }
+  }
+}

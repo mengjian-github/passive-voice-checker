@@ -1,0 +1,51 @@
+{
+  "title": "Privacy Policy – Passive Voice Checker",
+  "description": "Your text never leaves your browser. Passive Voice Checker sends nothing to a server, stores nothing, and tracks nobody. Read the full privacy policy here.",
+  "h1": "Privacy Policy – Passive Voice Checker",
+  "heroText": "Short version: Passive Voice Checker does not collect, transmit, or store the text you check. It has never been uploaded to any server. What follows is the full detail of what the site does and does not do with data.",
+  "ctas": [
+    {
+      "label": "Use the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-text",
+      "title": "Your text stays in your browser",
+      "body": "The checker runs locally, in the page you have open. Your sentences are analysed on your device and shown back to you there. At no point is pasted text transmitted to this site or to anyone else, and no server-side copy exists — there is nothing stored that a deletion request could remove."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What the site does collect",
+      "body": "Like any website, Passive Voice Checker is served through a hosting provider that records standard technical logs: IP addresses, requested pages, timestamps. These logs exist to run and secure the site. The site itself sets no tracking cookies and runs no advertising or analytics scripts. See the [cookie notice](/cookies/) for specifics."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "One third party is involved in serving this site: the hosting provider that delivers the pages and keeps the technical logs described above. No other company receives data from your visit, and no third-party script reads the page."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "If this policy changes in a way that matters, the change is noted on this page with its date. Last updated: 2026-12-29. Questions about privacy go through the [contact form](/contact/). The [terms of use](/terms/) describe what the site promises about its service."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – Passive Voice Checker",
+    "url": "https://passivevoicechecker.org/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passive Voice Checker",
+      "url": "https://passivevoicechecker.org/"
+    }
+  }
+}

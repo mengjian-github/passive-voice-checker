@@ -1,0 +1,46 @@
+{
+  "title": "Contact Passive Voice Checker",
+  "description": "Message the person who runs Passive Voice Checker. Report a wrong flag, suggest a feature, or ask a privacy question. Every message reaches the owner.",
+  "h1": "Contact Passive Voice Checker",
+  "heroText": "Passive Voice Checker is an independent site run by one person. The fastest way to reach me is the message form on this page. Write in English if you can, and include enough detail that I can act without asking follow-up questions.",
+  "ctas": [
+    {
+      "label": "Back to the passive voice checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "report-a-flag",
+      "title": "Report a wrong flag or a missed one",
+      "body": "If the checker flags something that is not passive, or misses a passive it should catch, that is a bug report and it goes here. False positives are the failures I care about most: a tool that keeps flagging sentences that are fine loses your trust fast. Include the exact sentence, what the checker showed, and what you expected instead. If your sentence carries a negation or an unusual tense, paste one or two sentences around it — context often decides the right rewrite."
+    },
+    {
+      "id": "suggest-a-feature",
+      "title": "Suggest a change or a feature",
+      "body": "Ideas for how the checker works are welcome: how rewrites are generated, what gets flagged, how results are exported. Say what you were trying to do and what got in the way, not just the feature name. The more specific the use case, the easier it is to judge."
+    },
+    {
+      "id": "privacy-and-deletion",
+      "title": "Privacy and deletion requests",
+      "body": "Everything you paste is processed in your browser and never sent to a server, so there is no stored copy of your text to delete. If you still have a question about how the site handles data, read the [privacy policy](/privacy/) first — it covers what the site does and does not collect. For anything the policy does not answer, use the form above and mark it as a privacy question."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "I do not proofread whole documents, edit your paper for you, or answer general English grammar questions — the checker is a tool, not a tutoring service. I also cannot help with other sites' tools or accounts. If your question is really about how the tool decides what is passive, try [the checker itself](/) with the sentence in question; if it behaves wrongly, that is a bug report and I want it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Passive Voice Checker",
+    "url": "https://passivevoicechecker.org/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passive Voice Checker",
+      "url": "https://passivevoicechecker.org/"
+    }
+  }
+}

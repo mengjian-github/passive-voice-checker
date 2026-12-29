@@ -1,0 +1,501 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* ===== Passive Voice Checker: the site's own look on top of the recipe ===== */
+
+.pvc-hero {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.pvc-heroline {
+  color: var(--ink-quiet);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin: 0.75rem 0 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.brand-logo {
+  border-radius: 7px;
+  display: block;
+}
+
+/* Workbench: one bounded ivory panel holding the whole tool loop */
+.pvc-workbench {
+  background: var(--bench);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 2.5vw, 1.9rem);
+}
+
+.pvc-field {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.pvc-field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.pvc-tool .pvc-field-label,
+.pvc-workbench .pvc-field-label {
+  color: var(--ink);
+}
+
+.pvc-workbench .pvc-status {
+  color: var(--ink);
+}
+
+.pvc-field textarea,
+.pvc-field input {
+  width: 100%;
+  font: inherit;
+  line-height: 1.5;
+  padding: 0.7rem 0.85rem;
+  min-height: 44px;
+}
+
+.pvc-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.pvc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.pvc-btn-primary {
+  font: inherit;
+  font-weight: 700;
+  min-height: 52px;
+  padding: 0.6rem 1.4rem;
+  background: var(--accent);
+  color: #1A1206;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.pvc-btn-primary:hover {
+  background: #D8922C;
+}
+
+.pvc-btn-primary:active {
+  background: #C4831F;
+}
+
+.pvc-btn-primary:focus-visible,
+.pvc-btn-secondary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pvc-btn-primary[aria-disabled="true"] {
+  background: #C99B4B;
+  border-color: #C99B4B;
+  color: #1A1206;
+  cursor: not-allowed;
+}
+
+.pvc-btn-secondary {
+  font: inherit;
+  min-height: 46px;
+  padding: 0.5rem 1rem;
+  background: var(--bench);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.pvc-btn-secondary:hover {
+  background: #F1E9D8;
+}
+
+.pvc-btn-secondary:active {
+  background: #E7DEC8;
+}
+
+.pvc-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pvc-progress {
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+  flex: 1 1 180px;
+}
+
+.pvc-progress-bar {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Result */
+.pvc-tool {
+  background: var(--bench);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+.pvc-result {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.pvc-score {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvc-summary-line {
+  color: var(--ink-quiet);
+  margin: 0.2rem 0 0;
+}
+
+.pvc-summary {
+  margin-bottom: 1rem;
+}
+
+.pvc-flagged {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 0.9rem 1rem;
+  line-height: 1.6;
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.pvc-findings {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pvc-finding {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 0.85rem 1rem;
+}
+
+.pvc-finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.pvc-finding span {
+  font: inherit;
+}
+
+.pvc-confidence {
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.pvc-confidence[data-level="likely"] {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+.pvc-confidence[data-level="possible"] {
+  background: #EFE9DA;
+  color: var(--ink-quiet);
+}
+
+.pvc-rewrite {
+  background: #F1E9D8;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  margin: 0.4rem 0;
+}
+
+.pvc-rewrite input {
+  width: 100%;
+  border: 1px solid #6E8098;
+  border-radius: var(--radius-control);
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+}
+
+.pvc-empty {
+  color: var(--ink-quiet);
+  margin-top: 1.25rem;
+}
+
+.pvc-note {
+  color: var(--ink-quiet);
+  font-size: 0.92rem;
+  margin-top: 0.75rem;
+}
+
+/* Document pages (contact, privacy, terms, cookies) */
+.ss-doc {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.ss-doc-head {
+  max-width: 46rem;
+}
+
+.ss-doc h1 {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  margin: 0;
+}
+
+.ss-doc-lead {
+  color: var(--ink-quiet);
+  line-height: 1.6;
+  margin-top: 0.9rem;
+  max-width: 60ch;
+}
+
+.pvc-contact-form {
+  max-width: 34rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.pvc-status {
+  min-height: 1.4em;
+  color: var(--ink-quiet);
+  margin: 0;
+}
+
+.pvc-doc p {
+  max-width: 78ch;
+}
+
+@media (max-width: 480px) {
+  .pvc-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pvc-btn-primary,
+  .pvc-btn-secondary {
+    width: 100%;
+  }
+}
+
+/* Not-ready primary: solid muted amber fill with dark text (no opacity fade) */
+button.ss-primary[aria-disabled="true"],
+button.ss-primary:disabled,
+.pvc-tool button.ss-primary[aria-disabled="true"] {
+  opacity: 1;
+  background: #C99B4B;
+  border-color: #C99B4B;
+  color: #1A1206;
+}
+button.ss-primary,
+button.ss-primary:visited,
+.pvc-tool button.ss-primary {
+  background: #E9A23B;
+  border-color: #E9A23B;
+  color: #1A1206;
+}
+button.ss-primary:hover,
+.pvc-tool button.ss-primary:hover {
+  background: #D8922C;
+  border-color: #D8922C;
+  color: #1A1206;
+}
+button.ss-primary:active,
+.pvc-tool button.ss-primary:active {
+  background: #C4831F;
+  border-color: #C4831F;
+  color: #1A1206;
+}
+.pvc-tool .pvc-legend,
+.pvc-tool .pvc-summary-line,
+.pvc-tool .pvc-empty-note {
+  color: #3A4A68;
+}
+.pvc-contact-form {
+  padding: 1.5rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+
+
+/* ===== PassiveChecker component classes (the classes the tool renders) ===== */
+.pvc-tool form { margin: 0; }
+.pvc-tool .pvc-field-label { margin-top: 0; margin-bottom: 0.4rem; font-weight: 700; }
+.pvc-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 0.7rem 0.85rem;
+  background: #FFFFFF;
+  color: #1C2A44;
+  border: 2px solid #556B8D;
+  border-radius: 8px;
+}
+.pvc-input::placeholder { color: #4B5D7D; opacity: 1; }
+.pvc-input:hover { border-color: #12294E; }
+.pvc-input:focus-visible { outline: 3px solid #E9A23B; outline-offset: 2px; border-color: #12294E; }
+textarea.pvc-input { min-height: 8.5rem; resize: vertical; }
+.pvc-hint { margin: 0.35rem 0 0.85rem; color: #3A4A68; font-size: 0.92rem; line-height: 1.45; }
+.pvc-tool .pvc-status { margin-top: 0.6rem; color: #1C2A44; font-size: 0.95rem; }
+button.ss-text, button.ss-text:visited {
+  background: transparent;
+  background-color: transparent;
+  color: #12294E;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+button.ss-text:hover { background-color: #EFE6D2; color: #12294E; }
+button.ss-text:focus-visible { outline: 3px solid #12294E; outline-offset: 2px; }
+
+.pvc-result:empty { margin: 0; padding: 0; }
+.pvc-result-body { margin-top: 0.5rem; color: #1C2A44; animation: pvc-arrive 180ms ease-out; }
+@keyframes pvc-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pvc-result-body { animation: none; } }
+.pvc-summary { margin-bottom: 1.1rem; }
+.pvc-percent { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
+.pvc-percent-number { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #12294E; }
+.pvc-percent-unit { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: #12294E; }
+.pvc-percent-label { font-size: 1.05rem; font-weight: 600; color: #1C2A44; margin-left: 0.35rem; }
+.pvc-summary-line { margin: 0.3rem 0 0; color: #2C3D5C; font-variant-numeric: tabular-nums; }
+.pvc-sample-tag { display: inline-block; margin: 0.5rem 0 0; padding: 0.2rem 0.6rem; background: #EFE6D2; color: #1C2A44; border-radius: 6px; font-size: 0.85rem; }
+.pvc-sub { margin: 1.25rem 0 0.3rem; font-size: 1.15rem; font-weight: 700; color: #12294E; }
+.pvc-legend { margin: 0 0 0.6rem; color: #3A4A68; font-size: 0.92rem; }
+.pvc-marked { background: #FFFFFF; border-radius: 10px; padding: 1rem 1.1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.pvc-marked p { margin: 0 0 0.6rem; max-width: none; }
+.pvc-marked p:last-child { margin-bottom: 0; }
+.pvc-mark { background: #F6D58E; color: #1C2A44; padding: 0.05rem 0.18rem; border-radius: 4px; cursor: pointer; }
+.pvc-mark:hover { background: #EEC266; }
+.pvc-mark-possible { background: #FBF0D2; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pvc-flags { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.pvc-flag { background: #F2ECDE; border-radius: 10px; padding: 0.85rem 1rem; min-width: 0; }
+.pvc-flag-used { background: #E4EFE6; }
+.pvc-flag-flash { outline: 3px solid #E9A23B; outline-offset: 2px; }
+.pvc-flag-quote { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
+.pvc-flag-span { font-weight: 700; color: #12294E; overflow-wrap: anywhere; }
+.pvc-flag-conf { font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 0.12rem 0.6rem; background: #F6D58E; color: #1C2A44; }
+.pvc-flag-conf-possible { background: #E6DEC9; color: #2C3D5C; }
+.pvc-flag-reason { margin: 0.4rem 0 0.65rem; line-height: 1.5; color: #1C2A44; }
+.pvc-rewrite-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: #1C2A44; }
+.pvc-rewrite-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; align-items: stretch; }
+.pvc-rewrite-row .ss-btn { min-height: 44px; }
+.pvc-rewrite-input { min-height: 44px; background: #FFFFFF; }
+.pvc-empty-note { color: #2C3D5C; margin: 0.25rem 0 0.5rem; }
+.pvc-clean { margin-top: 0.35rem; background: #FFFFFF; }
+.pvc-export { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.85rem; }
+.pvc-tool .ss-btn.ss-secondary { background: #FBF7EC; color: #12294E; border: 2px solid #12294E; }
+.pvc-tool .ss-btn.ss-secondary:hover { background: #EFE6D2; }
+
+@media (max-width: 560px) {
+  .pvc-tool { padding: 1.1rem 1rem; }
+  .pvc-actions { flex-direction: column; align-items: stretch; }
+  .pvc-actions > .ss-btn { width: 100%; min-height: 48px; }
+  .pvc-rewrite-row { grid-template-columns: minmax(0, 1fr); }
+  .pvc-rewrite-row .ss-btn { width: 100%; }
+  .pvc-export { flex-direction: column; align-items: stretch; }
+  .pvc-export > .ss-btn { width: 100%; min-height: 46px; }
+}
+
+@media (min-width: 1024px) {
+  .pvc-flags { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .pvc-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+  .pvc-summary-line { margin: 0; }
+  .pvc-sample-tag { margin: 0; }
+}
+.pvc-contact-form { width: 100%; max-width: 100%; background: var(--paper); }
+.pvc-contact-form .pvc-field { margin: 0 0 1rem; }
+.pvc-contact-form .pvc-field label { display: block; font-weight: 700; margin-bottom: 0.4rem; color: #12294E; }
+.pvc-contact-form .pvc-field input,
+.pvc-contact-form .pvc-field textarea {
+  display: block; width: 100%; max-width: 100%; box-sizing: border-box;
+  font: inherit; font-size: 1rem; line-height: 1.5; padding: 0.7rem 0.85rem;
+  background: #FFFFFF; color: #1C2A44; border: 2px solid #556B8D; border-radius: 8px;
+}
+.pvc-contact-form .pvc-field input:hover,
+.pvc-contact-form .pvc-field textarea:hover { border-color: #12294E; }
+.pvc-contact-form .pvc-field input:focus-visible,
+.pvc-contact-form .pvc-field textarea:focus-visible { outline: 3px solid #E9A23B; outline-offset: 2px; border-color: #12294E; }
+.pvc-contact-actions { margin: 0.5rem 0 0.6rem; }

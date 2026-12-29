@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/pattern-be-regular.svg",
+    "/images/entities/pattern-be-irregular.svg",
+    "/images/entities/pattern-modal.svg",
+    "/images/entities/pattern-progressive.svg",
+    "/images/entities/pattern-get.svg",
+    "/images/entities/pattern-agentless.svg"
+  ],
+  "missing": []
+}
