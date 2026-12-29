@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { analyzeText, type AnalysisResult, type Finding, type Sentence } from "@/lib/passive-engine";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 export type PassiveCheckerStrings = UiStrings;
 
@@ -44,10 +45,13 @@ export default function PassiveChecker({ t }: Props) {
   const [rewrites, setRewrites] = useState<Record<number, string>>({});
   const [accepted, setAccepted] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);
+  const [undoDraft, setUndoDraft] = useState<string | null>(null);
+  const [sampleShown, setSampleShown] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const ready = draft.trim().length > 0;
+  const isSampleResult = Boolean(result) && draft === SAMPLE;
 
   const cleanText = useMemo(() => {
     if (!result) return "";
@@ -69,31 +73,60 @@ export default function PassiveChecker({ t }: Props) {
     }
   }, []);
 
-  const onCheck = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!ready) {
+  const runCheck = useCallback(
+    (text: string) => {
+      if (!text.trim()) {
         inputRef.current?.focus();
         setState("idle");
         return;
       }
       setState("working");
       setError("");
+      track("task_start", { tool_id: "passive-voice-checker" });
       try {
-        const r = analyzeText(draft);
+        const r = analyzeText(text);
         setResult(r);
         setRewrites(Object.fromEntries(r.findings.map((f) => [f.index, f.rewrite])));
         setAccepted(new Set());
         setState("success");
-        window.setTimeout(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30);
+        track("task_complete", { tool_id: "passive-voice-checker" });
+        if (window.innerWidth < 768) window.setTimeout(() => resultRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
       } catch {
-        setResult(null);
         setState("error");
         setError(t.errorGeneric);
+        track("task_error", { tool_id: "passive-voice-checker", reason: "analysis_failed" });
       }
     },
-    [draft, ready, t.errorGeneric]
+    [t.errorGeneric]
   );
+
+  const onCheck = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      setSampleShown(draft === SAMPLE);
+      runCheck(draft);
+    },
+    [draft, runCheck]
+  );
+
+  const onTrySample = useCallback(() => {
+    if (draft.trim() && draft !== SAMPLE) setUndoDraft(draft);
+    setDraft(SAMPLE);
+    setSampleShown(true);
+    runCheck(SAMPLE);
+  }, [draft, runCheck]);
+
+  const onUndoSample = useCallback(() => {
+    const prev = undoDraft ?? "";
+    setUndoDraft(null);
+    setSampleShown(false);
+    setDraft(prev);
+    setResult(null);
+    setAccepted(new Set());
+    setRewrites({});
+    setState("idle");
+    inputRef.current?.focus();
+  }, [undoDraft]);
 
   const onChangeDraft = useCallback((v: string) => {
     setDraft(v);
@@ -102,6 +135,8 @@ export default function PassiveChecker({ t }: Props) {
     setRewrites({});
     setState("idle");
     setError("");
+    setUndoDraft(null);
+    setSampleShown(false);
   }, []);
 
   const accept = useCallback((f: Finding) => {
@@ -136,8 +171,10 @@ export default function PassiveChecker({ t }: Props) {
     const a = document.createElement("a");
     a.href = url;
     a.download = "clean-draft.txt";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, [cleanText]);
 
   const statusText =
@@ -162,6 +199,7 @@ export default function PassiveChecker({ t }: Props) {
       data-capability="passive-voice-checker"
       data-operation="tool-spec"
       data-state={state}
+      data-shipsite-manual-tasks=""
       data-error={state === "error" ? "check_failed" : undefined}
     >
       <form onSubmit={onCheck}>
@@ -188,13 +226,17 @@ export default function PassiveChecker({ t }: Props) {
             className="ss-btn ss-primary primary"
             aria-disabled={!ready}
             aria-busy={state === "working"}
-            onClick={onCheck}
           >
             {ready ? t.checkReady : t.checkNotReady}
           </button>
-          <button type="button" className="ss-btn ss-secondary" onClick={() => onChangeDraft(SAMPLE)}>
+          <button type="button" className="ss-btn ss-secondary" onClick={onTrySample}>
             {t.sampleLabel}
           </button>
+          {undoDraft !== null ? (
+            <button type="button" className="ss-btn ss-text pvc-undo" onClick={onUndoSample}>
+              {t.undoSampleLabel}
+            </button>
+          ) : null}
         </div>
         <p className="pvc-status" role="status" aria-live="polite">
           {statusText}
@@ -203,7 +245,11 @@ export default function PassiveChecker({ t }: Props) {
 
       <div className="pvc-result" ref={resultRef}>
         {result ? (
-          <>
+          <div
+            className="pvc-result-body"
+            data-tool-output={result.findings.length > 0 ? "" : undefined}
+            data-shipsite-sample={isSampleResult || sampleShown ? "" : undefined}
+          >
             <div className="pvc-summary">
               <p className="pvc-percent">
                 <span className="pvc-percent-number">{formatNumber(result.percent, "en")}</span>
@@ -216,6 +262,7 @@ export default function PassiveChecker({ t }: Props) {
                   sentences: formatNumber(result.sentenceCount, "en"),
                 })}
               </p>
+              {isSampleResult || sampleShown ? <p className="pvc-sample-tag">{t.sampleBadge}</p> : null}
             </div>
 
             <h3 className="pvc-sub">{t.markedHeading}</h3>
@@ -232,7 +279,7 @@ export default function PassiveChecker({ t }: Props) {
             {result.findings.length === 0 ? (
               <p className="pvc-empty-note">{t.reasonNone}</p>
             ) : (
-              <ol className="pvc-flags" data-tool-output="">
+              <ol className="pvc-flags">
                 {result.findings.map((f) => (
                   <li key={f.index} id={`pvc-flag-${f.index}`} className={accepted.has(f.index) ? "pvc-flag pvc-flag-used" : "pvc-flag"}>
                     <p className="pvc-flag-quote">
@@ -255,11 +302,21 @@ export default function PassiveChecker({ t }: Props) {
                         onChange={(e) => setRewrites((prev) => ({ ...prev, [f.index]: e.target.value }))}
                       />
                       {accepted.has(f.index) ? (
-                        <button type="button" className="ss-btn ss-secondary" onClick={() => unaccept(f)}>
+                        <button
+                          type="button"
+                          className="ss-btn ss-secondary"
+                          aria-pressed="true"
+                          onClick={() => unaccept(f)}
+                        >
                           {t.acceptedLabel}
                         </button>
                       ) : (
-                        <button type="button" className="ss-btn ss-secondary" onClick={() => accept(f)}>
+                        <button
+                          type="button"
+                          className="ss-btn ss-secondary"
+                          aria-pressed="false"
+                          onClick={() => accept(f)}
+                        >
                           {t.acceptLabel}
                         </button>
                       )}
@@ -271,7 +328,9 @@ export default function PassiveChecker({ t }: Props) {
 
             <h3 className="pvc-sub">{t.cleanHeading}</h3>
             <p className="pvc-legend">{t.cleanHint}</p>
-            <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} data-tool-output={result.findings.length === 0 ? "" : undefined} />
+            <div data-tool-output={result.findings.length === 0 ? "" : undefined}>
+              <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} />
+            </div>
             <div className="pvc-export">
               <button type="button" className="ss-btn ss-primary" onClick={onCopy}>
                 {copied ? t.copiedLabel : t.copyLabel}
@@ -283,7 +342,7 @@ export default function PassiveChecker({ t }: Props) {
                 {t.resetLabel}
               </button>
             </div>
-          </>
+          </div>
         ) : null}
       </div>
     </div>

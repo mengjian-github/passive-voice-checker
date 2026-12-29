@@ -1,87 +1,103 @@
 // The contact page: a working form the site's Worker stores in its own D1
-// database, styled in the site's system, with the address line the eye lands on.
+// database, styled in the site's system, placed where the eye lands.
 "use client";
 
 import { useState } from "react";
-import { Section } from "@/components/Layout";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import DocPage from "./DocPage";
 import contact from "@/content/contact.json";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+type ContactStatus = "idle" | "sending" | "sent" | "error";
 
 export default function ContactPage() {
-  const [status, setStatus] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const t = uiStringsFor("en");
+  const [status, setStatus] = useState<ContactStatus>("idle");
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setBusy(true);
-    setStatus(null);
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!email || !message || status === "sending") return;
+    setStatus("sending");
     try {
-      const response = await fetch("/api/_site/contact", {
+      const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: (form.elements.namedItem("email") as HTMLInputElement).value,
-          message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+          email,
+          message,
+          path: window.location.pathname,
+          website: String(data.get("website") ?? ""),
         }),
       });
-      const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (response.ok && data?.ok) {
-        setStatus("Your message was sent. Thank you — a reply goes to the email you left.");
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (res.ok && body.ok) {
+        setStatus("sent");
         form.reset();
       } else {
-        setStatus(data?.error || "Your message could not be sent just now. Please try again.");
+        setStatus("error");
       }
     } catch {
-      setStatus("Your message could not be sent just now. Please check your connection and try again.");
-    } finally {
-      setBusy(false);
+      setStatus("error");
     }
   }
 
-  return (
-    <>
-      <SiteHeader />
-      <main id="main" className="ss-doc">
-        <div className="ss-doc-head">
-          <h1>{contact.h1}</h1>
-          {contact.heroText ? <p className="ss-doc-lead">{contact.heroText}</p> : null}
-        </div>
-        <Section id="send" title="Send a message">
-          <form data-shipsite-contact onSubmit={submit} className="pvc-contact-form pvc-workbench">
-            <label className="pvc-field">
-              <span className="pvc-field-label">Your email</span>
-              <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
-            </label>
-            <label className="pvc-field">
-              <span className="pvc-field-label">Message</span>
-              <textarea name="message" required rows={6} placeholder="What is this about?" />
-            </label>
-            <button type="submit" className="pvc-btn-primary" disabled={busy} aria-busy={busy}>
-              {busy ? "Sending…" : "Send message"}
+  const statusText =
+    status === "sending"
+      ? t.contactStatusSending
+      : status === "sent"
+        ? t.contactStatusSent
+        : status === "error"
+          ? t.contactErrorLabel
+          : t.contactIdleLabel;
+
+  const form = (
+    <section id="send-a-message" className="ss-section pvc-contact-section" aria-labelledby="send-a-message-title">
+      <div className="pvc-contact-box">
+        <h2 id="send-a-message-title">{t.contactFormTitle}</h2>
+        <form data-shipsite-contact onSubmit={onSubmit} className="pvc-contact-form">
+          <p aria-hidden="true" className="pvc-hp" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
+            <label htmlFor="pvc-contact-website">Website</label>
+            <input id="pvc-contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </p>
+          <div className="pvc-field">
+            <label htmlFor="pvc-contact-email">{t.contactEmailLabel}</label>
+            <input
+              id="pvc-contact-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              maxLength={320}
+              placeholder={t.contactEmailPlaceholder}
+            />
+          </div>
+          <div className="pvc-field">
+            <label htmlFor="pvc-contact-message">{t.contactMessageLabel}</label>
+            <textarea
+              id="pvc-contact-message"
+              name="message"
+              required
+              minLength={10}
+              maxLength={8000}
+              rows={6}
+              placeholder={t.contactMessagePlaceholder}
+            />
+          </div>
+          <div className="pvc-contact-actions">
+            <button type="submit" className="ss-btn ss-primary" disabled={status === "sending"}>
+              {status === "sending" ? t.contactSendingLabel : t.contactSubmitLabel}
             </button>
-            <p data-shipsite-status role="status" aria-live="polite" className="pvc-status">
-              {status ?? "Your message stays between you and the site operator."}
-            </p>
-          </form>
-        </Section>
-        {(contact.sections as { id: string; title: string; body?: string; items?: { title?: string; text?: string }[] }[]).map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-            {s.items && s.items.length ? (
-              <ul className="ss-points">
-                {s.items.map((item, i) => (
-                  <li key={i}>
-                    {item.title ? <strong>{item.title}</strong> : null}
-                    {item.title && item.text ? " — " : ""}
-                    {item.text}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </Section>
-        ))}
-      </main>
-      <SiteFooter />
-    </>
+          </div>
+          <p className="pvc-contact-status" data-shipsite-status role="status" aria-live="polite" data-status={status}>
+            {statusText}
+          </p>
+        </form>
+      </div>
+    </section>
   );
+
+  return <DocPage copy={contact as never}>{form}</DocPage>;
 }

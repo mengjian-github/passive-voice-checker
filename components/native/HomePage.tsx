@@ -26,6 +26,7 @@ export default function HomePage() {
   const last = sections[sections.length - 1];
   return (
     <>
+      <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <SiteHeader />
       <main id="main">
         <HeroTool id="tool" title={home.h1} intro={home.heroText}>
@@ -43,12 +44,12 @@ export default function HomePage() {
           </Section>
         ))}
         {home.faq.length ? (
-          <Section id="questions" title="Questions people ask">
+          <Section id="questions" title={t.faqHeading}>
             <Faq items={home.faq.map((f, i) => ({ question: f.question, answer: inline(f.answer), key: `${i}` })) as FaqEntry[]} />
           </Section>
         ) : null}
         {last ? (
-          <Closing id={last.id} title={last.title} line={inline(last.body ?? "")} action={<a href="#tool">Check my draft now</a>} />
+          <Closing id={last.id} title={last.title} line={inline(last.body ?? "")} action={<a href="#tool">{t.closingCta}</a>} />
         ) : null}
       </main>
       <SiteFooter />

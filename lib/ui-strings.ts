@@ -44,6 +44,23 @@ const primary = {
   confidencePossible: "Possible passive",
   resultHeading: "Result",
   errorGeneric: "Something went wrong while checking. Your draft is unchanged — try again.",
+  skipToContent: "Skip to content",
+  undoSampleLabel: "Undo sample",
+  sampleBadge: "Sample text — edit the draft or undo to go back to your own words.",
+  faqHeading: "Questions people ask",
+  closingCta: "Check my draft now",
+    contactEmailPlaceholder: "you@example.com",
+  contactMessagePlaceholder: "Tell me what you found and where it happened.",
+  contactFormTitle: "Send a message",
+    contactNameLabel: "Name (optional)",
+    contactEmailLabel: "Your email",
+    contactMessageLabel: "Message",
+    contactSubmitLabel: "Send message",
+    contactSendingLabel: "Sending…",
+    contactErrorLabel: "Could not send right now. Please try again, or email us directly.",
+    contactIdleLabel: "We reply to the email address you give above.",
+    contactStatusSending: "Sending your message…",
+    contactStatusSent: "Thanks — your message was stored. We will reply to your email.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

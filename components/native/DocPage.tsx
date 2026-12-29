@@ -2,6 +2,7 @@
 // copy rendered on the content column, sections in content order.
 import { Section, Points, Closing, Faq, inline, type Point, type FaqEntry } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type SectionJson = {
   id: string;
@@ -16,16 +17,20 @@ export function DocPage({
 }: {
   copy: {
     h1: string;
+    ctas?: { label: string; href: string; primary?: boolean }[];
     heroText?: string;
     sections: SectionJson[];
     faq?: { question: string; answer: string }[];
   };
+  ctas?: { label: string; href: string; primary?: boolean }[];
   children?: React.ReactNode;
 }) {
   const sections = copy.sections;
   const regular = sections;
+  const t = uiStringsFor("en");
   return (
     <>
+      <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <SiteHeader />
       <main id="main" className="ss-doc pvc-doc">
         <div className="ss-doc-head">
@@ -43,12 +48,21 @@ export function DocPage({
           </Section>
         ))}
         {copy.faq && copy.faq.length ? (
-          <Section id="questions" title="Questions">
+          <Section id="questions" title={t.faqHeading}>
             <Faq items={copy.faq.map((f, i) => ({ question: f.question, answer: inline(f.answer), key: `${i}` })) as FaqEntry[]} />
           </Section>
+        ) : null}
+        {copy.ctas && copy.ctas.length ? (
+          <div className="pvc-doc-cta">
+            {copy.ctas.map((c, i) => (
+              <a key={i} className={c.primary ? "ss-btn ss-primary" : "ss-btn"} href={c.href}>{c.label}</a>
+            ))}
+          </div>
         ) : null}
       </main>
       <SiteFooter />
     </>
   );
 }
+
+export default DocPage;
