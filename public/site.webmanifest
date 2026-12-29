@@ -1,0 +1,16 @@
+{
+  "name": "Passive Voice Checker",
+  "short_name": "Passive Voice Checker",
+  "description": "Paste your text and see every passive sentence highlighted, with plain-English reasons and active rewrites you accept or reject. Nothing leaves your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#12294e",
+  "theme_color": "#12294e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

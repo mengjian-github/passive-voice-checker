@@ -1,0 +1,36 @@
+{
+  "title": "Cookie Notice – Passive Voice Checker",
+  "description": "Passive Voice Checker sets no tracking cookies and runs no ad or analytics scripts. What cookies, if any, the site uses, in one short notice.",
+  "h1": "Cookie Notice – Passive Voice Checker",
+  "heroText": "This site sets no tracking cookies and runs no advertising or analytics scripts, so there is no consent banner to click through. This page explains the details.",
+  "ctas": [
+    {
+      "label": "Back to the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-uses",
+      "title": "What this site uses instead",
+      "body": "None of the checker's work involves cookies: your text is analysed in your browser and the results live in the page in front of you. If you close the tab, the text and results are gone. The site stores nothing about you that a cookie notice would normally disclose."
+    },
+    {
+      "id": "hosting-and-cookies",
+      "title": "Hosting and cookies",
+      "body": "The hosting provider that serves these pages may set strictly technical cookies or similar records needed to deliver the site and protect it from abuse. These are not used to track you across sites. For the full data picture, see the [privacy policy](/privacy/); for questions, use the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Notice – Passive Voice Checker",
+    "url": "https://passivevoicechecker.org/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passive Voice Checker",
+      "url": "https://passivevoicechecker.org/"
+    }
+  }
+}
