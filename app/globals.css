@@ -85,6 +85,15 @@
   display: block;
   font-weight: 600;
   margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.pvc-tool .pvc-field-label,
+.pvc-workbench .pvc-field-label {
+  color: var(--ink);
+}
+
+.pvc-workbench .pvc-status {
   color: var(--ink);
 }
 
@@ -137,7 +146,9 @@
 }
 
 .pvc-btn-primary[aria-disabled="true"] {
-  opacity: 0.45;
+  background: #C99B4B;
+  border-color: #C99B4B;
+  color: #1A1206;
   cursor: not-allowed;
 }
 
@@ -337,4 +348,43 @@
   .pvc-btn-secondary {
     width: 100%;
   }
+}
+
+/* Not-ready primary: solid muted amber fill with dark text (no opacity fade) */
+button.ss-primary[aria-disabled="true"],
+button.ss-primary:disabled,
+.pvc-tool button.ss-primary[aria-disabled="true"] {
+  opacity: 1;
+  background: #C99B4B;
+  border-color: #C99B4B;
+  color: #1A1206;
+}
+button.ss-primary,
+button.ss-primary:visited,
+.pvc-tool button.ss-primary {
+  background: #E9A23B;
+  border-color: #E9A23B;
+  color: #1A1206;
+}
+button.ss-primary:hover,
+.pvc-tool button.ss-primary:hover {
+  background: #D8922C;
+  border-color: #D8922C;
+  color: #1A1206;
+}
+button.ss-primary:active,
+.pvc-tool button.ss-primary:active {
+  background: #C4831F;
+  border-color: #C4831F;
+  color: #1A1206;
+}
+.pvc-tool .pvc-legend,
+.pvc-tool .pvc-summary-line,
+.pvc-tool .pvc-empty-note {
+  color: #3A4A68;
+}
+.pvc-contact-form {
+  padding: 1.5rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
 }

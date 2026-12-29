@@ -3,6 +3,8 @@
 // Tense and negation are preserved in rewrites; when the sentence carries a
 // by-phrase naming the agent, the agent becomes the subject of the rewrite.
 
+const SMALL_SUBJECT_WORDS = new Set(["the","a","an","this","that","these","those","it","he","she","they","we","you","i","his","her","its","their","our","your","my"]);
+
 export type Confidence = "likely" | "possible";
 
 export type Finding = {
@@ -49,8 +51,7 @@ export type AnalysisResult = {
   percent: number;
 };
 
-// Past participle → simple past (active) and base form, for rewrites that keep
-// tense and negation.
+// Past participle → simple past (active) and base form, for rewrites that keep// tense and negation.
 const PARTICIPLES: Record<string, { past: string; base: string }> = {
   approved: { past: "approved", base: "approve" },
   written: { past: "wrote", base: "write" },
@@ -345,13 +346,13 @@ function analyzeSentence(sentence: string, index: number): Sentence {
     if (part) {
       const end = part.end;
       const span = sentence.slice(t.start, end).trim();
-      const subject = tokens.slice(0, i).map((tok) => tok.raw).join("").trim();
+      const subject = tokens.slice(0, i).map((tok) => tok.raw).join(" ").trim();
       const after = sentence.slice(end);
       const byMatch = /\bby\s+((?:the|a|an|[A-Z])[\w'’&.,-]*(?:\s+(?:the|a|an|[A-Z]|of|and)[\w'’&.,-]*)*?)(?=[.,;:!?]|\s+(?:and|but|before|after|when|while|which|that|so|to|because)\s|$)/.exec(after);
       let agent = byMatch ? byMatch[1].trim() : undefined;
       if (agent) {
-        // Drop a trailing connective the greedy capture pulled in.
-        agent = agent.replace(/\s+(?:and|but|of|the|a|an)$/i, "").trim();
+        // Drop a trailing connective the greedy capture pulled in, and any sentence punctuation.
+        agent = agent.replace(/\s+(?:and|but|of|the|a|an)$/i, "").trim().replace(/[.,;:!?]+$/, "").trim();
         if (!agent.length) agent = undefined;
       }
       const adjective = ADJECTIVAL.has(part.norm);
@@ -367,8 +368,13 @@ function analyzeSentence(sentence: string, index: number): Sentence {
       let rewrite: string;
       let rewriteComplete: boolean;
       if (agent) {
+        // The passive's grammatical subject becomes the active verb's object.
+        const firstWord = (subject.split(/\s+/)[0] ?? "").replace(/[.,;:!?]+$/, "").toLowerCase();
+        const objectText = SMALL_SUBJECT_WORDS.has(firstWord)
+          ? subject.charAt(0).toLowerCase() + subject.slice(1)
+          : subject;
         const tail = byMatch ? after.slice(byMatch.index + byMatch[0].length).replace(/^\s*/, "") : after;
-        rewrite = `${agent.charAt(0).toUpperCase()}${agent.slice(1)} ${verb}${tail}`.replace(/\s+/g, " ").trim();
+        rewrite = `${agent.charAt(0).toUpperCase()}${agent.slice(1)} ${verb} ${objectText}${tail}`.replace(/\s+/g, " ").trim();
         rewriteComplete = true;
       } else {
         rewrite = negated

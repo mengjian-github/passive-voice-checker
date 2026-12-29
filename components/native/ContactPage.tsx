@@ -48,7 +48,7 @@ export default function ContactPage() {
           {contact.heroText ? <p className="ss-doc-lead">{contact.heroText}</p> : null}
         </div>
         <Section id="send" title="Send a message">
-          <form data-shipsite-contact onSubmit={submit} className="pvc-contact-form">
+          <form data-shipsite-contact onSubmit={submit} className="pvc-contact-form pvc-workbench">
             <label className="pvc-field">
               <span className="pvc-field-label">Your email</span>
               <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
@@ -61,7 +61,7 @@ export default function ContactPage() {
               {busy ? "Sending…" : "Send message"}
             </button>
             <p data-shipsite-status role="status" aria-live="polite" className="pvc-status">
-              {status}
+              {status ?? "Your message stays between you and the site operator."}
             </p>
           </form>
         </Section>

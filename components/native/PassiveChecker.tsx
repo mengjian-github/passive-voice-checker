@@ -201,7 +201,7 @@ export default function PassiveChecker({ t }: Props) {
         </p>
       </form>
 
-      <div className="pvc-result" ref={resultRef} data-tool-output>
+      <div className="pvc-result" ref={resultRef}>
         {result ? (
           <>
             <div className="pvc-summary">
@@ -232,7 +232,7 @@ export default function PassiveChecker({ t }: Props) {
             {result.findings.length === 0 ? (
               <p className="pvc-empty-note">{t.reasonNone}</p>
             ) : (
-              <ol className="pvc-flags">
+              <ol className="pvc-flags" data-tool-output="">
                 {result.findings.map((f) => (
                   <li key={f.index} id={`pvc-flag-${f.index}`} className={accepted.has(f.index) ? "pvc-flag pvc-flag-used" : "pvc-flag"}>
                     <p className="pvc-flag-quote">
@@ -271,7 +271,7 @@ export default function PassiveChecker({ t }: Props) {
 
             <h3 className="pvc-sub">{t.cleanHeading}</h3>
             <p className="pvc-legend">{t.cleanHint}</p>
-            <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} />
+            <textarea className="pvc-input pvc-clean" rows={4} readOnly value={cleanText} aria-label={t.cleanHeading} data-tool-output={result.findings.length === 0 ? "" : undefined} />
             <div className="pvc-export">
               <button type="button" className="ss-btn ss-primary" onClick={onCopy}>
                 {copied ? t.copiedLabel : t.copyLabel}
