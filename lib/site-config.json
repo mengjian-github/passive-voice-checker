@@ -154,12 +154,27 @@
       "copyContractRef": "copy:692f6cba3a1a7f7033d30bd0fbb619bfcca9d48d96d94d015a3fb2e192146a72",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/passive-voice-word/",
+      "contentKey": "passive-voice-word",
+      "role": "guide",
+      "title": "How to Check Passive Voice in Word (Windows, Mac & Web)",
+      "description": "Turn on passive voice grammar checks and readability statistics in Word, understand limits, and paste text into a private local checker.",
+      "index": true,
+      "navLabel": "Passive voice in Word",
+      "lastModified": "2026-12-30",
+      "canonical": "/passive-voice-word/"
     }
   ],
   "nav": [
     {
       "label": "Checker",
       "href": "/"
+    },
+    {
+      "label": "Passive voice in Word",
+      "href": "/passive-voice-word/"
     }
   ],
   "navGroups": [],
@@ -1021,6 +1036,10 @@
         {
           "label": "Passive voice checker",
           "href": "/"
+        },
+        {
+          "label": "Passive voice in Word",
+          "href": "/passive-voice-word/"
         }
       ]
     },

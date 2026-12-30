@@ -1,0 +1,105 @@
+{
+  "title": "How to Check Passive Voice in Word (Windows, Mac & Web)",
+  "description": "Turn on passive voice grammar checks and readability statistics in Word, understand limits, and paste text into a private local checker.",
+  "h1": "How to Check Passive Voice in Word",
+  "heroText": "Word can flag passive constructions inside your document, but the result depends on your proofing language, grammar settings, and which style options your version exposes. This guide shows how to check passive voice in Word on Windows, Mac, and the web, gives you a controlled paragraph to test, and explains when a dedicated, browser-local review is more useful. It also shows how to move text back without carrying highlights, explanations, or formatting damage with it.",
+  "ctas": [
+    {
+      "label": "Open Passive Voice Checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "enable-in-word",
+      "title": "Turn on the check on Windows, Mac, and the web",
+      "body": "In every route, the important distinction is between running a grammar check and enabling passive voice as a style choice. A document can be checked for spelling and basic grammar while passive voice remains unflagged. Use the platform path below, save your changes, and then run Editor or the grammar check rather than assuming that the setting itself scans the document. The wording below uses Word's Proofing and Grammar & Refinements labels. If a label differs slightly, stay within the grammar or proofing settings for your current English proofing language instead of searching unrelated Editor preferences.",
+      "items": [
+        {
+          "title": "Windows: Proofing, Grammar & Refinements, and readability statistics",
+          "body": "Open File > Options > Proofing. In “When correcting spelling and grammar in Word,” leave the grammar option you want enabled and select Settings beside it. In the Grammar & Refinements dialog, look under Style and select Passive voice. Select OK to close the dialog, then select OK again to leave Options. For the document statistic, return to File > Options > Proofing and select Show readability statistics. To run the check, open Home > Editor or Review > Editor, start the grammar and spelling check, and review the passive suggestions in context. When the check finishes, Word displays the readability statistics, including Passive Sentences, in the statistics dialog if that feature is available in your build. That percentage describes Word's completed check and its own classification rules; it is not a count produced by this website."
+        },
+        {
+          "title": "Mac: Spelling & Grammar preferences, then run the check",
+          "body": "Open Word > Preferences and choose Spelling & Grammar. Confirm that grammar checking is enabled for the way you work. If your preferences show Grammar & Refinements or a Settings button for grammar options, open it and select Passive voice under Style. Also enable Show readability statistics in this preferences area if you want Word's post-check summary. Close Preferences, then start Editor from Home or Review and run the check. Read through the results in the Editor pane instead of relying only on underlining, since a style suggestion can be reviewed or dismissed there. If the passive style control is not present, use the sample below to establish whether your current Mac build reports it under your selected settings."
+        },
+        {
+          "title": "Web: Editor settings and the narrower settings surface",
+          "body": "In Word for the web, open the document in edit mode and choose Home > Editor. Open Editor settings from the Editor interface and look for Grammar & Refinements, or a comparable grammar and style group, and then Passive voice under Style. Enable the option if it is offered, close settings, and run Editor. Check the proofing language of the passage as well; a grammar setting cannot reliably apply when the passage is assigned a language your grammar rule is not intended for. Word for the web can expose a narrower set of detailed style controls than desktop Word, and it may not offer the desktop Readability Statistics summary. If Passive voice is absent from Editor settings, do not keep changing unrelated spelling options. Use desktop Word for that specific style setting and statistic, or paste the passage into the browser-local checker on this site for a separate passive-focused review. This approach to how to check passive voice in Word keeps a missing web setting from looking like a failed scan."
+        }
+      ]
+    },
+    {
+      "id": "sample-test",
+      "title": "Test with a paragraph that separates passive from look-alikes",
+      "body": "A clean test paragraph is more informative than testing on a polished draft. Use the six sentences below: they include an active baseline, four distinct passive constructions, and a crowded-looking “is + adjective” sentence that should not be treated as passive merely because it contains “is.” Paste the text as plain text into a blank test document so that an earlier setting change or existing underlining does not confuse the comparison.\n\nThe team approved the plan. The plan was approved by the team. The draft can be reviewed tomorrow. It has been sent to the editor. The samples are being analyzed. The road is crowded.\n\nOn this site, run the check and review the candidates individually. The four passive review targets are “was approved by the team,” “can be reviewed,” “has been sent,” and “are being analyzed.” The opening sentence supplies an active contrast, and “The road is crowded” is an adjectival description rather than a passive construction for this review. A conservative passive check should therefore give you four candidates to inspect, not six. In Word, record what Editor actually underlines and what Passive Sentences reports; do not treat the four-candidate local result as a promised Word count. Differences can reflect Word's grammar rules, style settings, language assignment, or the completed scope of its check.",
+      "items": [
+        {
+          "title": "A useful active edit keeps the real actor and tense",
+          "body": "For “The plan was approved by the team,” the actor is already stated. A natural active revision is “The team approved the plan.” Notice that this matches the first sentence, so it also demonstrates why mechanical rewriting can create repetition. You could accept the revision if the repetition is harmless, reject it and keep the passive for emphasis, or write a different sentence that serves the paragraph better. Acceptance is a decision about your prose, not a score you must satisfy."
+        },
+        {
+          "title": "An agentless passive needs information, not an invented subject",
+          "body": "In “The draft can be reviewed tomorrow,” the sentence does not say who will review the draft. Passive Voice Checker can explain the passive structure and help you consider an active alternative, but it must not quietly supply a person. If you know the reviewer is the editorial board, you might write “The editorial board can review the draft tomorrow.” If you do not know, keeping the passive or writing a separate question about responsibility is safer than inserting a guessed subject. Apply the same restraint to “It has been sent to the editor”: “has been sent” preserves present-perfect timing, so a valid active revision must also preserve that timing and a real sender."
+        },
+        {
+          "title": "Release verification record: do not substitute assumptions for observed builds",
+          "body": "The classifications above are the review expectations for this site's conservative method, not captured screenshots or a claim about a particular Microsoft release. Before this guide is released as verified, the editor must run the exact paragraph on the Windows, Mac, and Word-for-the-web builds named in the release record and on the live home checker. Record Word's version/build and update channel from its About information, Windows or macOS release, browser and version for the web test, proofing language, passive setting state, readability setting state, underlined or listed sentences, Passive Sentences result where available, and local-checker candidates and decisions. Store any unavailable field explicitly as unavailable rather than leaving it ambiguous. Release status for this copy: observed platform results and build identifiers were not supplied with the brief, so no version-specific test result is asserted here."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Diagnose missing settings, missing flags, and weak suggestions",
+      "body": "Work through symptoms in this order: verify the setting, verify the run, and only then question the detector. Changing several options at once makes it hard to tell which change mattered. Use a small test passage and keep your normal draft unchanged while you troubleshoot.",
+      "items": [
+        {
+          "title": "Symptom: Passive voice is absent from the settings list",
+          "body": "Check: Confirm that you opened grammar settings, not only spelling options, and that the passage uses English proofing. In Word for the web, also consider whether the web Editor settings surface simply omits that detailed style control. Safe next action: If the option exists in another category, return to the documented Grammar & Refinements route and enable it. If it is genuinely absent on your platform build, stop hunting through spelling checkboxes; use desktop Word for that style option or run a separate browser-local passive review."
+        },
+        {
+          "title": "Symptom: The option is enabled, but the sample produces no passive flags",
+          "body": "Check: Run Editor or the grammar check after saving the settings, and confirm that grammar checking itself is active. Review whether you stopped the check early, dismissed suggestions, or are looking only at underlining for another category. Also verify that you tested a passage assigned to the language for which you enabled the rules. Safe next action: Reopen the same test document, run a full check on the selected sample, and compare each listed suggestion with the four passive constructions above. If broader grammar settings prevent the check from reaching style suggestions, restore the grammar-checking choice you need and run it again."
+        },
+        {
+          "title": "Symptom: Suggestions appear, but there is no Passive Sentences statistic",
+          "body": "Check: Confirm Show readability statistics is enabled in Proofing preferences and that you completed the relevant spelling and grammar check, since readability statistics are presented after that process rather than continuously beside every edit. Safe next action: Complete the check and inspect the resulting statistics dialog. If your platform does not offer the desktop summary, do not describe its absence as proof that passive detection failed; the flags and the summary are separate outputs."
+        },
+        {
+          "title": "Symptom: Flags disagree with a second tool or with your reading",
+          "body": "Check: Compare the exact span being discussed. One checker may flag a modal passive such as “can be reviewed,” while another result concerns a different verb phrase or an adjective. Then check whether an actor is explicit, implied, or absent, and whether the proposed active rewrite changes tense, negation, or responsibility. Safe next action: Keep genuine, useful passives. For a suggested active rewrite, read the original and proposed sentences side by side and accept only if the actor, timing, and emphasis still match your meaning. When learning how to check passive voice in Word or another editor, treat disagreement as a prompt to inspect grammar, not as an instruction to rewrite everything."
+        },
+        {
+          "title": "Symptom: Word keeps marking text that you already reviewed",
+          "body": "Check: Determine whether you dismissed only the current suggestion, accepted an edit elsewhere, or reopened a document whose settings differ. Safe next action: Re-read the local context and choose deliberately between ignoring the suggestion, rewriting the sentence yourself, or retaining the passive for emphasis. Avoid repeatedly toggling global settings during a final proofread; that can change what other sentences are reported without resolving the writing question."
+        }
+      ]
+    },
+    {
+      "id": "division-of-labour",
+      "title": "Word and Passive Voice Checker do different jobs",
+      "body": "Word is the in-document grammar and style checker. Its settings, the document's proofing language, and its language rules govern which constructions it presents as passive. Its readability measure is Word's own summary, calculated after its checking process under its own classification and counting rules. It can work directly among your paragraphs, comments, headings, and surrounding prose, and it also offers grammar and style suggestions beyond passive voice. If you want to check passive voice in Microsoft Word alongside spelling and other grammar issues, Word remains the natural starting point.\n\nPassive Voice Checker at / is a supplementary browser-local review of pasted plain text. Its job is narrower: mark passive candidates, explain them, offer active alternatives where they can be made safely, and let you decide each one. It does not reproduce Word's Editor interface, apply Word's settings, or promise to reproduce Word's passive percentage. Nor is it a whole-document proofreading suite or a one-click paragraph rewriter. Its value comes at the decision stage: original and revised text can be compared side by side, and you can accept, reject, or undo individual changes.\n\nThe local boundary is also different. Review and rewriting take place in your browser rather than by sending your pasted text to a server for processing. That makes the site a practical second opinion for a confidential paragraph you are willing to paste into your own browser session, without implying anything about Word's document storage, sync, or Editor services. The site is an independent tool and is not affiliated with, sponsored by, or endorsed by Microsoft.\n\nUse the passive voice checker in word settings for convenient in-place review and Word's statistic. Use the browser checker when you want a focused pass over a chosen passage, especially when you want to inspect borderline cases without treating every suggestion as an instruction. Neither result removes the need for judgement. A passive sentence can appropriately keep attention on the process, object, or finding; an active sentence can still be clumsy if its new subject is vague."
+    },
+    {
+      "id": "paragraph-handoff",
+      "title": "Move a passage into the checker and review the result",
+      "body": "Open the [Passive Voice Checker](/) when you are ready to try a passage outside Word. Select the paragraph in Word and copy it, then paste it into the checker as plain text. Pasting plain text is deliberate: this guide does not promise DOCX import, document parsing, or rich-text round-tripping. Styles, tracked-change presentation, comments, fields, footnote structures, and other Word document features are not carried into a plain-text review and should not be expected back.\n\nYou can edit the pasted copy directly before or during review. Run the check, then open each highlighted candidate's explanation. Read the proposed revision beside the original, and use accept only when it improves the sentence. Use reject when the passive is clearer or appropriate. Use undo if a later edit makes you reconsider an earlier decision. Where a passive has no stated agent, supply an actor only if you know who or what performed the action; otherwise leave the sentence passive or revise it from knowledge you already have in the draft.\n\nA practical sequence is to handle clear cases first, return to agentless sentences after checking the surrounding paragraph, and then read the whole revised passage aloud or silently for continuity. The opening test paragraph demonstrates the continuity problem: converting “The plan was approved by the team” to “The team approved the plan” is grammatically sound but duplicates the sentence immediately before it. A local review helps you see that choice; it cannot decide which emphasis your paragraph needs.\n\nWhen the passage is finished, link your decision back to the document rather than assuming the tools are synchronized. Nothing you do on the website changes your open Word file automatically. Conversely, later edits you make in Word will not appear in the pasted copy. If you revise substantially in Word, copy a fresh passage and run a new review instead of trying to reconcile two diverging texts by eye."
+    },
+    {
+      "id": "export-and-faq",
+      "title": "Export clean text and handle paste-back carefully",
+      "body": "After reviewing your decisions, you can copy the corrected text or download the .txt file. Both export routes produce clean text: they do not include highlights, explanations, accept-or-reject controls, or other review markup. Choose copying for a short handoff and the .txt download when you want a separate plain-text artifact that you can retain or move deliberately. An exported file is a copy of the reviewed text, not a backup of your complete Word document and not a DOCX file.\n\nPaste that clean text back into Word only where you intend to replace the reviewed passage. If the destination should keep its Word styling, use Word's own paste options to match destination formatting where available, then inspect paragraph breaks, headings, lists, citations, and punctuation. Plain-text paste-back cannot preserve rich formatting because the plain-text workflow never exported that formatting. It also does not import review highlights or explanations, which is an advantage when you want clean prose but a limitation if a collaborator expects to see your reasons inline. For feedback that needs reasons, keep notes separately or use Word's own commenting workflow after the text is back.\n\nThe safest way to combine the two tools is therefore not a single round-trip with invisible transformations. It is a deliberate handoff: copy a selected passage, review plain text, decide sentence by sentence, export clean text, and verify the replacement in Word. Once you know how to check passive voice in Word and how to interpret a focused second pass, you can choose the shortest workflow for each passage rather than moving the whole manuscript unnecessarily."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does downloading the .txt file alter or close my original Word document?",
+      "answer": "No. The download saves a separate plain-text file containing the reviewed text in your browser session. It does not write to, save, close, or otherwise modify the document open in Word. Your Word document changes only through edits you make there, such as pasting exported text back into it and saving that document yourself."
+    },
+    {
+      "question": "What should I do if I want an editor to see why I kept a passive sentence?",
+      "answer": "Explain the choice separately from the exported prose. Copying corrected text or downloading the .txt file deliberately omits review explanations, so neither output can serve as an annotated rationale. After paste-back, add your own Word comment, or include a brief note in your response to the editor. State the relevant reason from the passage, such as keeping attention on the finding or avoiding a repetition of the stated actor, rather than citing a passive percentage alone."
+    }
+  ]
+}

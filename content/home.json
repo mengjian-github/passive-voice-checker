@@ -287,7 +287,7 @@
     {
       "id": "review-workflow",
       "title": "Revising a whole draft",
-      "body": "One sentence at a time beats one click for a whole page, and the tool is built around that order. A draft of any length goes through the same pass.",
+      "body": "One sentence at a time beats one click for a whole page, and the tool is built around that order. A draft of any length goes through the same pass. Working in Microsoft Word instead? See [how to check passive voice in Word](/passive-voice-word/).",
       "steps": [
         {
           "title": "Paste the whole draft at once",
