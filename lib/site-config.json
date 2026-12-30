@@ -1056,6 +1056,8 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-J9BGDMLDZ9",
+    "clarity": "100wtr4lvnc",
+    "gtm": "GTM-P4JTRD9L",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "passivevoicechecker.org"
