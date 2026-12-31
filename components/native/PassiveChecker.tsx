@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
-import { analyzeText, type AnalysisResult, type Finding, type Sentence } from "@/lib/passive-engine";
+import { analyzeText, cleanDraft, suggestedText, validEdit, type AnalysisResult, type Finding, type Sentence } from "@/lib/passive-engine";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 
@@ -43,6 +43,7 @@ export default function PassiveChecker({ t }: Props) {
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [rewrites, setRewrites] = useState<Record<number, string>>({});
+  const [verbEdits, setVerbEdits] = useState<Set<number>>(new Set());
   const [accepted, setAccepted] = useState<Set<number>>(new Set());
   const [copied, setCopied] = useState(false);
   const [undoDraft, setUndoDraft] = useState<string | null>(null);
@@ -53,16 +54,10 @@ export default function PassiveChecker({ t }: Props) {
   const ready = draft.trim().length > 0;
   const isSampleResult = Boolean(result) && draft === SAMPLE;
 
-  const cleanText = useMemo(() => {
-    if (!result) return "";
-    const flags = result.findings
-      .filter((f) => accepted.has(f.index) && (rewrites[f.index] ?? f.rewrite))
-      .map((f) => ({ absStart: f.sentenceStart + f.start, absEnd: f.sentenceStart + f.end, text: rewrites[f.index] ?? f.rewrite }))
-      .sort((a, b) => b.absStart - a.absStart);
-    let out = draft;
-    for (const f of flags) out = out.slice(0, f.absStart) + f.text + out.slice(f.absEnd);
-    return out;
-  }, [result, accepted, rewrites, draft]);
+  const cleanText = useMemo(
+    () => result ? cleanDraft(result, accepted, rewrites, verbEdits) : "",
+    [result, accepted, rewrites, verbEdits]
+  );
 
   const pick = useCallback((index: number) => {
     const el = document.getElementById(`pvc-flag-${index}`);
@@ -86,7 +81,8 @@ export default function PassiveChecker({ t }: Props) {
       try {
         const r = analyzeText(text);
         setResult(r);
-        setRewrites(Object.fromEntries(r.findings.map((f) => [f.index, f.rewrite])));
+        setVerbEdits(new Set());
+        setRewrites(Object.fromEntries(r.findings.map((f) => [f.index, suggestedText(text, f)])));
         setAccepted(new Set());
         setState("success");
         track("task_complete", { tool_id: "passive-voice-checker" });
@@ -280,49 +276,80 @@ export default function PassiveChecker({ t }: Props) {
               <p className="pvc-empty-note">{t.reasonNone}</p>
             ) : (
               <ol className="pvc-flags">
-                {result.findings.map((f) => (
-                  <li key={f.index} id={`pvc-flag-${f.index}`} className={accepted.has(f.index) ? "pvc-flag pvc-flag-used" : "pvc-flag"}>
-                    <p className="pvc-flag-quote">
-                      <span className="pvc-flag-span">{draft.slice(f.sentenceStart + f.start, f.sentenceStart + f.end)}</span>
-                      <span className={`pvc-flag-conf pvc-flag-conf-${f.confidence}`}>
-                        {f.confidence === "likely" ? t.confidenceLikely : t.confidencePossible}
-                      </span>
-                    </p>
-                    <p className="pvc-flag-reason">{f.reason}</p>
-                    <label className="pvc-rewrite-label" htmlFor={`pvc-rewrite-${f.index}`}>
-                      {t.rewriteLabel}
-                    </label>
-                    <div className="pvc-rewrite-row">
-                      <input
-                        id={`pvc-rewrite-${f.index}`}
-                        className="pvc-input pvc-rewrite-input"
-                        type="text"
-                        value={rewrites[f.index] ?? f.rewrite}
-                        aria-label={t.rewriteEditLabel}
-                        onChange={(e) => setRewrites((prev) => ({ ...prev, [f.index]: e.target.value }))}
-                      />
-                      {accepted.has(f.index) ? (
-                        <button
-                          type="button"
-                          className="ss-btn ss-secondary"
-                          aria-pressed="true"
-                          onClick={() => unaccept(f)}
-                        >
-                          {t.acceptedLabel}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="ss-btn ss-secondary"
-                          aria-pressed="false"
-                          onClick={() => accept(f)}
-                        >
-                          {t.acceptLabel}
-                        </button>
+                {result.findings.map((f) => {
+                  const verbOnly = f.multiple || verbEdits.has(f.index);
+                  const value = rewrites[f.index] ?? "";
+                  const readyToApply = validEdit(f, value, verbOnly);
+                  return (
+                    <li key={f.index} id={`pvc-flag-${f.index}`} className={accepted.has(f.index) ? "pvc-flag pvc-flag-used" : "pvc-flag"}>
+                      <p className="pvc-flag-quote">
+                        <span className="pvc-flag-span">{draft.slice(f.sentenceStart + f.start, f.sentenceStart + f.end)}</span>
+                        <span className={`pvc-flag-conf pvc-flag-conf-${f.confidence}`}>
+                          {f.confidence === "likely" ? t.confidenceLikely : t.confidencePossible}
+                        </span>
+                      </p>
+                      <p className="pvc-flag-reason">{f.reason}</p>
+                      {!f.multiple && (
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={verbOnly}
+                            onChange={(e) => {
+                              const checked = e.target.checked;
+                              const next = new Set(verbEdits);
+                              if (checked) next.add(f.index);
+                              else next.delete(f.index);
+                              setVerbEdits(next);
+                              unaccept(f);
+                              setRewrites((prev) => ({ ...prev, [f.index]: checked ? f.span : suggestedText(draft, f) }));
+                            }}
+                          />{" "}{t.verbOnlyLabel}
+                        </label>
                       )}
-                    </div>
-                  </li>
-                ))}
+                      <p className="pvc-flag-reason" id={`pvc-help-${f.index}`}>
+                        {f.multiple ? t.multipleHint : verbOnly ? t.verbEditHint : t.sentenceEditHint}
+                        {value.trim() && !readyToApply && value !== f.span ? " " + t.needsEdit : ""}
+                      </p>
+                      <label className="pvc-rewrite-label" htmlFor={`pvc-rewrite-${f.index}`}>
+                        {verbOnly ? t.verbEditLabel : t.rewriteLabel}
+                      </label>
+                      <div className="pvc-rewrite-row">
+                        <input
+                          id={`pvc-rewrite-${f.index}`}
+                          className="pvc-input pvc-rewrite-input"
+                          type="text"
+                          value={value}
+                          aria-describedby={`pvc-help-${f.index}`}
+                          onChange={(e) => {
+                            const text = e.target.value;
+                            unaccept(f);
+                            setRewrites((prev) => ({ ...prev, [f.index]: text }));
+                          }}
+                        />
+                        {accepted.has(f.index) ? (
+                          <button
+                            type="button"
+                            className="ss-btn ss-secondary"
+                            aria-pressed="true"
+                            onClick={() => unaccept(f)}
+                          >
+                            {t.acceptedLabel}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="ss-btn ss-secondary"
+                            aria-pressed="false"
+                            disabled={!readyToApply}
+                            onClick={() => accept(f)}
+                          >
+                            {t.acceptLabel}
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             )}
 

@@ -2,7 +2,7 @@
   "title": "Passive Voice Checker – Free, Local, No Sign-Up",
   "description": "Paste a draft into this free passive voice checker. It marks likely passive verbs in place, explains each one, offers an editable active rewrite, and exports clean text.",
   "h1": "Passive voice checker",
-  "heroText": "Paste a draft and every likely passive verb is marked in place, with a short explanation of the pattern it matched and an active rewrite you can edit before you accept it. The tool is free, there is no sign-up, and there is no paid plan.",
+  "heroText": "The passive voice checker highlights likely passive verbs in English text. Use the explanations to decide who did what, then revise complete sentences in Your draft. Before downloading, read Clean draft for repeated words or an unfinished suggestion.",
   "ctas": [
     {
       "label": "Check my draft",
@@ -19,27 +19,27 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "The check reads the text you paste, marks each verb span that fits a passive pattern and explains why it was marked. Nothing in your draft is rewritten until you accept a change.",
+      "body": "The passive voice checker marks a group of words within a sentence. You can read each explanation and leave the draft unchanged. Try the short handover note below to see how one edit changes the result.\n\nTry a second example with two similar sentences. Paste “The note was signed by Ana. The note was signed by Ben.” Both highlights read “was signed”. On our phone and desktop layouts, choosing the second highlight brought up Ana’s suggestion. Ben’s suggestion was listed separately. If this happens, read the name at the end of the original sentence and make the change in Your draft. For the second sentence, write “Ben signed the note.” Check the first sentence again to make sure it still names Ana.",
       "steps": [
         {
           "title": "Paste or load the sample",
           "body": "The text box starts empty. Paste plain text into it, or load the sample draft to see how a marked sentence looks."
         },
         {
-          "title": "Read each flag in place",
-          "body": "Every marked span carries a short explanation of the pattern it matched, and you can step through the flags from the keyboard."
+          "title": "Match each flag to its sentence",
+          "body": "Check the person named in each suggestion. When two sentences share a verb, clicking a highlight can open the other sentence’s card. Read both cards before editing."
         },
         {
-          "title": "Compare, accept, edit",
-          "body": "The original sentence and the rewritten sentence sit side by side. Accept a rewrite, reject it, undo an earlier decision, or edit the rewrite before you accept it."
+          "title": "Check the highlighted words",
+          "body": "Use rewrite changes only the highlighted words. A suggestion can contain a whole clause. To put a person first, rewrite the entire sentence in Your draft and check it again."
         },
         {
-          "title": "Export clean text",
-          "body": "Copy the corrected text or download it as a .txt file. The export carries no highlights, notes or other markup."
+          "title": "Read the download",
+          "body": "The text file contains what appears in Clean draft, including any repeated names or unfinished prompts. Read the full sentence on either side of an edit before sharing it."
         },
         {
           "title": "Start over",
-          "body": "Reset clears the box and every flag with it, so the next draft begins from an empty state."
+          "body": "Keep an original copy in your editor. Choose Start over when you are ready to clear the result and check a different passage."
         }
       ]
     },
@@ -203,16 +203,16 @@
     },
     {
       "id": "rewrite-rules",
-      "title": "How a rewrite is built",
-      "body": "Each rewrite is built from the sentence you wrote rather than from a stock template.",
+      "title": "What Use rewrite changes",
+      "body": "Compare the highlighted verb with the suggested wording before using it. The passive voice checker highlights “was reviewed” in “The file was reviewed by Maya.” The suggestion reads “Maya reviewed the file”. It includes both the person and the object, which already appear outside the highlight.",
       "items": [
         {
-          "title": "The by-phrase becomes the subject",
-          "body": "When a by-phrase names the agent, the rewrite moves it in front of the verb and puts the old subject after it."
+          "title": "Changing the verb keeps the original subject",
+          "body": "Changing the highlighted words to “was checked” keeps the surrounding subject and by-phrase in place."
         },
         {
-          "title": "Tense and modality carry over",
-          "body": "A past passive becomes a past active verb, a perfect passive stays perfect, and a modal stays modal: \"Her dog will be walked.\" becomes \"Someone will walk her dog.\""
+          "title": "An active version needs a new subject at the start",
+          "body": "For an active version, replace the original sentence in Your draft with “Maya reviewed the file.” Then check the revised paragraph."
         }
       ]
     },
@@ -246,7 +246,7 @@
     {
       "id": "examples-and-limits",
       "title": "Worked example and limits",
-      "body": "A rewrite keeps the tense and the meaning of the sentence, and it never supplies an agent the draft does not name.",
+      "body": "We used the same paragraph to compare three edits on a phone-sized screen and a desktop. Clean draft is read-only. The saved file contained the same text as that box in each test. Make corrections in Your draft or your own document.",
       "items": [
         {
           "title": "Pattern matching, not a full parse",
@@ -271,43 +271,47 @@
       ],
       "steps": [
         {
-          "title": "The draft was approved by Maya.",
-          "body": "The span was approved is marked, and the by-phrase names the agent. The rewrite reads \"Maya approved the draft.\""
+          "title": "A complete suggestion in a short highlight",
+          "body": "Selecting Use rewrite for the first suggestion produced “The file Maya reviewed the file by Maya.” Changing the suggestion to “Maya checked the file” also repeated the subject. The highlighted region was still just the two words “was reviewed”."
         },
         {
-          "title": "The draft was not approved by Maya.",
-          "body": "The rewrite reads \"Maya did not approve the draft.\", so the negation and the past tense both survive."
+          "title": "A two-word replacement",
+          "body": "In a fresh copy, we entered “was checked” in the suggestion field and selected Use rewrite. The file contained “The file was checked by Maya.” This edit changes the verb and keeps the passive construction. Use it only if checked conveys what happened."
         },
         {
-          "title": "It has been sent.",
-          "body": "The span has been sent is marked and the explanation says no agent is named. No subject is invented: if you know who sent it, add it yourself."
+          "title": "Two similar sentences",
+          "body": "We also tried “The note was signed by Ana. The note was signed by Ben.” Applying just the second suggestion left the first sentence alone but repeated the second subject. Selecting both produced the repetition twice. If a passage has several similar lines, compare each name with the original before saving."
         }
       ]
     },
     {
       "id": "review-workflow",
-      "title": "Revising a whole draft",
-      "body": "One sentence at a time beats one click for a whole page, and the tool is built around that order. A draft of any length goes through the same pass. Working in Microsoft Word instead? See [how to check passive voice in Word](/passive-voice-word/).",
+      "title": "Revising a four-sentence handover",
+      "body": "Follow the file through the four sentences below. Pay attention to the person doing the work, the person receiving it and any names the writer has left out. Working in Microsoft Word? See [how to check passive voice in Word](/passive-voice-word/).",
       "steps": [
         {
-          "title": "Paste the whole draft at once",
-          "body": "Paragraph breaks are preserved, and every flagged sentence across the draft is queued in the order it appears."
+          "title": "Read a four-sentence report",
+          "body": "Try the passive voice checker with a short handover note. Keep a copy in a separate document so you can compare the sentences after editing. Paste these four sentences into Your draft and choose Check my draft. “The file was reviewed by Maya. Maya sent the file. The office was quiet. The final copy was signed.” The passive voice checker marks two of the four sentences. The first mark covers “was reviewed”. The second covers “was signed”. The result reads 50% because two sentences contain a likely passive. It does not mean that half the words need changing. On a note this short, editing a single sentence moves the figure by 25 percentage points. Use the marks to find decisions about meaning before you look at the percentage again."
         },
         {
-          "title": "Work from the first flag down",
-          "body": "Reading in order keeps your argument in your head, and the keyboard moves you between flags without lifting your hands from the page."
+          "title": "Start with the person who reviewed the file",
+          "body": "In the first sentence, ask who reviewed what. “By Maya” supplies the person, and “the file” supplies the thing she reviewed. If the purpose of the handover is to explain what Maya did, put her name first. Write “Maya reviewed the file.” Read it alongside the next line. Both now begin with Maya, which makes it easy to follow her two actions in order. Look closely at the boundaries of the highlight. The passive voice checker marks just the verb while its suggested wording contains a whole clause. If you replace only “was reviewed” with “Maya reviewed the file”, the original subject and the words “by Maya” remain on either side. You will see “The file Maya reviewed the file by Maya.” That duplication is easy to miss when the middle of the line looks right. To repair it, return to the source draft. Select the entire first sentence, including the final “by Maya”. Type “Maya reviewed the file.” Leave the next sentence in place. Run the passive voice checker on the corrected paragraph. The result should now show one passive in four sentences. This gives you a check on the edit without forcing you to accept another suggestion."
         },
         {
-          "title": "Decide each sentence on its own",
-          "body": "Accept where the actor should stand in front, reject where the passive carries the meaning, and edit a rewrite when the suggested wording is close but not yours."
+          "title": "Use the active sentence as a comparison",
+          "body": "“Maya sent the file” describes a past event. Its verb is irregular, and the past tense looks the same as the participle in “the file was sent”. The first version already tells you who sent the file. Read it as a question and answer. Who sent it? Maya did. What did she send? The file. There is no missing person to supply. Now compare “Maya sent the file” with “The file was sent to Maya”. Moving Maya to the front of the second sentence and writing “Maya sent the file” would reverse her role. The word “to” makes her the recipient. A passive voice checker can point to a verb pattern, but the surrounding preposition tells you which person belongs where. If the sender is unknown, keep the second sentence as it stands."
         },
         {
-          "title": "Export and keep working",
-          "body": "Copy the corrected draft or save the .txt, then return to your document and paste it in place of the original."
+          "title": "Read the quiet sentence aloud",
+          "body": "“The office was quiet” describes a condition. Quiet tells you something about the office, and the sentence gives you no action to assign to someone. Try the same test with “The office was cleaned by Lee.” Here you can ask what Lee did and answer “Lee cleaned the office.” That contrast helps when a paragraph contains several uses of “was” in a row. For a harder example, consider “The door was closed.” A visitor arriving at noon might use those words to describe what they saw. A security log might use the same words to record an action. Check the line before it. If the log identifies the person who closed the door, you can name them. If all you have is the visitor’s observation, adding a person would change the evidence."
         },
         {
-          "title": "Re-check after further edits",
-          "body": "Any new sentence can introduce a new passive, so run the check again after your next round of edits before you submit."
+          "title": "Keep the signer unknown when the record is incomplete",
+          "body": "The last line says “The final copy was signed.” The passive voice checker marks the verb and explains that the person who signed is missing. The earlier lines tell you who reviewed and sent a file. Neither one tells you who signed the final copy. It could have been Maya, a manager or somebody outside the team. If the reader only needs to know whether the copy is ready to send, the current wording may be enough. If the reader needs the signer’s name, check the signature block or ask the person who holds the original. Leave the sentence alone until you have that information. A prompt such as “[Who]” is a question for you to answer. Search for brackets before sharing a draft so that a prompt never slips into the final text. In our test, accepting the incomplete suggestion put the literal words “The final copy [Who] signed ….” in the downloaded file."
+        },
+        {
+          "title": "Check the saved text against the source",
+          "body": "After correcting the first sentence yourself, paste the complete paragraph back into the passive voice checker. Read the marked draft from the beginning. Expect to see “was signed” flagged once. Compare the first and last words of each sentence with your source. Pay special attention to repeated names, missing punctuation and a stray “by” at the end of a line. Choose Download .txt and open the saved file in a plain text editor. The first line of the example should now read “Maya reviewed the file. Maya sent the file. The office was quiet. The final copy was signed.” If you see the original subject twice, correct the sentence in your working document before making another copy. Retain the earlier version until the downloaded text matches what you intended. One last decision is about emphasis. A colleague following Maya’s work may prefer the version that names her first. A reader tracking a single document through several departments may find it easier to follow a paragraph that starts each sentence with the document. You can use the passive voice checker to locate both choices, then read the paragraph in the order your reader will encounter it. Keep the version that makes the handover easiest to follow."
         }
       ]
     },
@@ -379,7 +383,7 @@
     {
       "id": "check-your-draft",
       "title": "Check your draft now",
-      "body": "Paste a draft into the box at the top of this page and read the flags one by one."
+      "body": "Return to Your draft at the top of the page. Run the passive voice checker once more on the text you plan to use. If a passive still serves a purpose, keep it. The goal is for your reader to understand the account."
     }
   ],
   "faq": [

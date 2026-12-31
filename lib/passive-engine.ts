@@ -17,6 +17,9 @@ export type Finding = {
   index: number;
   /** Absolute offset of the finding's sentence in the analysed text. */
   sentenceStart: number;
+  /** End of the untrimmed sentence, separate from the highlighted verb. */
+  sentenceEnd: number;
+  multiple: boolean;
   /** The auxiliary chain, e.g. "was" or "is being". */
   aux: string;
   /** The past participle, e.g. "approved". */
@@ -386,6 +389,8 @@ function analyzeSentence(sentence: string, index: number): Sentence {
       findings.push({
         index: findings.length,
         sentenceStart: 0,
+        sentenceEnd: sentence.length,
+        multiple: false,
         start: t.start,
         end,
         span,
@@ -415,8 +420,13 @@ export function analyzeText(text: string): AnalysisResult {
   const sentences = parts.map((p, index) => ({ ...analyzeSentence(p.text, index), start: p.start }));
   const findings: Finding[] = [];
   sentences.forEach((s) => {
-    s.findings.forEach((f) => {
-      findings.push({ ...f, index: findings.length, sentenceStart: s.start });
+    s.findings = s.findings.map((f) => {
+      const flag = {
+        ...f, index: findings.length, sentenceStart: s.start,
+        sentenceEnd: s.start + s.text.length, multiple: s.findings.length > 1,
+      };
+      findings.push(flag);
+      return flag;
     });
   });
   const passiveSentences = sentences.filter((s) => s.findings.length > 0).length;
@@ -429,4 +439,70 @@ export function analyzeText(text: string): AnalysisResult {
     passiveCount: passiveSentences,
     percent: sentenceCount ? Math.round((passiveSentences / sentenceCount) * 100) : 0,
   };
+}
+
+/** Only offer the generated clause when it covers the complete sentence.
+ * Keep every other detection visible for a manual edit. */
+export function suggestedText(text: string, f: Finding): string {
+  if (!f.rewriteComplete || !f.agent || f.multiple) return "";
+  const line = text.slice(f.sentenceStart, f.sentenceEnd);
+  const subject = line.slice(0, f.start).trim();
+  if (!subject || /[^\p{L}\p{N} '\u2019\-]/u.test(subject)) return "";
+  // Avoid turning a subject pronoun into an object with the wrong case.
+  if (/^(?:I|he|she|we|they)$/i.test(subject)) return "";
+  if (!/^(?:was|were)\s+(?:not\s+)?\S+$/i.test(f.span)) return "";
+  if (line.slice(f.end).trim().replace(/[.!?]+$/, "") !== "by " + f.agent) return "";
+  const words = subject.split(/\s+/);
+  if (words.some((word) => /^(?:although|because|if|when|while|until|whenever|that)$/i.test(word))) return "";
+  const object = SMALL_SUBJECT_WORDS.has(words[0].toLowerCase())
+    ? subject[0].toLowerCase() + subject.slice(1) : subject;
+  const stem = f.rewrite.replace(/[.!?]+$/, "");
+  if (!stem.endsWith(" " + object.replace(/\s+/g, " "))) return "";
+  return stem + (line.trimEnd().match(/[.!?]+$/)?.[0] ?? "");
+}
+
+export function validEdit(f: Finding, value: string, verbOnly: boolean): boolean {
+  const edit = value.trim();
+  if (!edit || /\[\s*who\s*\]|\u2026|\.{3}/i.test(edit)) return false;
+  if (verbOnly) {
+    const bare = (value: string) => value.trim().replace(/[.!?]+$/, "").toLowerCase();
+    return edit !== f.span && (!f.rewriteComplete || bare(edit) !== bare(f.rewrite));
+  }
+  if (f.multiple) return false;
+  // An edited passive verb belongs in the shorter range, never over the sentence.
+  return !/^(?:was|were|is|are|be|been|being|got|get|gets)\b/i.test(edit);
+}
+
+/** All offsets refer to the original draft. Never apply a second replacement
+ * inside a range that has already been rewritten. */
+export function cleanDraft(
+  result: AnalysisResult,
+  accepted: ReadonlySet<number>,
+  values: Record<number, string>,
+  verbEdits: ReadonlySet<number>,
+): string {
+  const edits: { start: number; end: number; text: string }[] = [];
+  for (const f of result.findings) {
+    if (!accepted.has(f.index)) continue;
+    const text = (values[f.index] ?? "").trim();
+    const verbOnly = f.multiple || verbEdits.has(f.index);
+    if (!validEdit(f, text, verbOnly)) continue;
+    if (verbOnly) {
+      edits.push({ start: f.sentenceStart + f.start, end: f.sentenceStart + f.end, text });
+    } else {
+      const raw = result.text.slice(f.sentenceStart, f.sentenceEnd);
+      const start = f.sentenceStart + raw.length - raw.trimStart().length;
+      const end = f.sentenceStart + raw.trimEnd().length;
+      const stop = raw.trimEnd().match(/[.!?]+$/)?.[0] ?? "";
+      edits.push({ start, end, text: /[.!?]$/.test(text) ? text : text + stop });
+    }
+  }
+  const parts: string[] = [];
+  let at = 0;
+  for (const edit of edits.sort((a, b) => a.start - b.start)) {
+    if (edit.start < at) continue;
+    parts.push(result.text.slice(at, edit.start), edit.text);
+    at = edit.end;
+  }
+  return parts.join("") + result.text.slice(at);
 }
