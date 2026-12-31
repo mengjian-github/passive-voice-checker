@@ -1,0 +1,156 @@
+{
+  "title": "Active Voice Checker – Verify Active Sentences Free",
+  "description": "Check how many sentences use active voice, review confirmed subject-verb pairs and passive spans, and edit rewrites locally without uploads.",
+  "h1": "Active Voice Checker",
+  "heroText": "An active voice checker answers one question about a draft: which sentences put a real doer in charge of the verb, and which ones hide the doer behind a passive construction? The checker on this page is set up for that pass. Paste your text or load the mixed sample, and every likely passive span is highlighted inline, with a keyboard-navigable explanation that names the be verb and the past participle. The tally reports a sentence-level reading rather than a word score. Each flag opens a review panel with an editable rewrite you can accept, reject or undo for that sentence alone, and a prompt for a subject when the by phrase is missing instead of an invented one. Below, the same pass is laid out in order: the tally and its formula, worked examples of what stays unmarked, linking verbs, the review panel, the false-positive boundaries, the classroom and editor workflow, and the privacy and export rules.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "check-the-text",
+      "title": "The checker on this page: inline highlight, explanation, sentence tally",
+      "body": "This active voice checker sits at the top of this page and takes text you paste in, or the mixed sample loaded with one click: active sentences, linking-verb sentences and passives in one paragraph, so the output shows the difference instead of only describing it. Only spans that match a passive construction are marked; the rest is left alone.\n\nEvery likely passive span is highlighted inline, in your own paragraph order rather than in a separate list. Each highlight carries a keyboard-navigable explanation: move between flags with Tab and open one with Enter or Space. It names the be verb and the past participle, because that pair — not the word “was” by itself — is what makes the span passive. It also names the agent when a by phrase is present.\n\nThe tally beneath the text gives two counts: sentences checked, and sentences the checker left without a passive span.",
+      "items": [
+        {
+          "title": "What to paste",
+          "body": "Paste the passage you want reviewed, a paragraph or a whole chapter. The checker works on the text exactly as you give it, so it is easier to paste a draft than to test one phrase at a time."
+        },
+        {
+          "title": "Re-running replaces the result",
+          "body": "Paste new text or load the sample again and the earlier tally clears: the new result replaces it rather than adding to it. Edit inside a flagged sentence, run the check again, and the counts come from the edited text."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-tally",
+      "title": "The share, written as a formula",
+      "body": "The tally becomes one figure, and the formula is worth writing out so you can reproduce it: share with no passive span = sentences the checker left without a passive span ÷ sentences checked. The denominator is sentences checked — not words, not clauses. A flagged sentence counts in the denominator only, because it was checked and was not left without a passive span.\n\nRead the share as a check, never as a grade. It says how much of the draft runs without a passive construction under these rules; it does not say the prose is good, and a low figure is not a fail. The decision about each sentence belongs to the writer, which is why the checker proposes a rewrite and waits instead of rewriting the draft.",
+      "items": [
+        {
+          "title": "Why sentences are the denominator",
+          "body": "An active voice checker built on words or clauses would move every time you split or joined a sentence, even if the prose had not changed. Counting sentences ties the figure to the unit you actually revise, and one sentence is one unit in both parts of the formula, however many commas it carries."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked examples: what stays unmarked and what gets flagged",
+      "body": "Here is the distinction in sentences you can paste in yourself. Three subjects performing their verbs:\n\n- “The committee reviewed the budget.” Subject: the committee. Verb: reviewed. Object: the budget. Nothing is marked.\n- “Maya sends the revised draft to her supervisor every Friday.” Subject: Maya. Verb: sends. Object: the revised draft. The recipient and the time do not change who acts.\n- “The lab technician calibrated the equipment before the trial began.” Subject: the lab technician. Verb: calibrated. Object: the equipment. The second clause is active too.\n\nNow the flagged version of the first idea: “The budget was reviewed by the committee.” The checker marks “was reviewed” and names “was” as the be verb and “reviewed” as the past participle. The review panel shows agent: the committee, verb: was reviewed, object: the budget, with the editable rewrite “The committee reviewed the budget.” Accepting names the actor; rejecting keeps the original; undo restores the previous state.\n\nThe checked output from this active voice checker for those four sentences is 4 sentences checked and 3 without a passive span, one flag. Notice that the rewrite is identical to the first example: put both in one paragraph and accepting it creates repetition, which you may avoid by writing a different active sentence or leaving the passive. That is a writing decision, not a checker error.",
+      "items": [
+        {
+          "title": "Checking an unmarked sentence by hand",
+          "body": "Find the verb, ask who or what performs it, and see whether that performer is the subject. In “Maya sends the revised draft”, Maya performs the sending and Maya is the subject, so the sentence is active."
+        },
+        {
+          "title": "Checking a flag by hand",
+          "body": "Look for a form of be followed by a past participle, then ask whether the subject receives the action. In “The budget was reviewed by the committee”, the budget receives the reviewing, so the flag is sound."
+        }
+      ]
+    },
+    {
+      "id": "linking-verbs",
+      "title": "Linking verbs: neither active nor passive",
+      "body": "Two short sentences trip up most readers of the share: “The draft is ready” and “She seems calm”. The first contains “is”, which many people associate with passive voice, but neither sentence is passive. “Is” links the draft to the adjective “ready”; “seems” links she to “calm”. No action is done to anything, there is no past participle and no by phrase. These are linking verbs: neither active nor passive, and this active voice checker leaves them unflagged, correctly.\n\nBecause they are unflagged, they sit in the share with none alongside the active sentences. A paragraph of descriptions can therefore show a high figure while carrying almost no action at all. Read the count with that in mind, and weigh the flags rather than the total.",
+      "items": [
+        {
+          "title": "The substitution test",
+          "body": "If you can swap the verb for “seems” and the sentence still makes sense, the verb is linking: “The draft is ready” becomes “The draft seems ready”. A genuine passive resists that swap without changing meaning."
+        },
+        {
+          "title": "Discounting them when reading the count",
+          "body": "The linking verbs worth knowing by name are the forms of be, plus seem, become, appear, remain, stay, grow, and the sense verbs look, sound, smell, taste and feel — “The room smells fresh”. Note roughly how many sentences in the passage are descriptions, and compare the flags against a total that leaves those out."
+        }
+      ]
+    },
+    {
+      "id": "review-each-flag",
+      "title": "Reviewing a flag: agent, verb, object and a rewrite you control",
+      "body": "Choosing a flag opens a review panel for that one sentence. It puts three pieces side by side: the agent, taken from the by phrase when there is one; the verb, as the matched be verb plus past participle; and the object, the thing or person on the receiving side. Beside them sits an editable active rewrite. The field is editable because the suggestion is a starting point: change the subject, restore a detail the rewrite dropped, or keep the original.\n\nYour decision applies to that sentence alone. Accept applies the rewrite; reject keeps the sentence as written and moves you on; undo returns it to its previous state. Other sentences are untouched, so you can work in any order and come back to a flag later.\n\nWithout a by phrase, the panel prompts for a subject instead of filling one in. You may know the actor from the surrounding text, or you may not. If you know, type it; if not, leave the passive or reject the flag. A tool that supplied a plausible agent for “The samples were analyzed overnight” would be inventing content.",
+      "items": [
+        {
+          "title": "With a by phrase",
+          "body": "Take “The contract was signed by both parties.” Agent: both parties. Verb: was signed. Object: the contract. The rewrite reads “Both parties signed the contract.” Replace “both parties” with the named signatories if your draft has them."
+        },
+        {
+          "title": "Without a by phrase",
+          "body": "Take “The results are reported in Table 2.” No agent appears. On this active voice checker the prompt stays empty until you supply the doer; if your field expects the passive there, reject the flag and move on."
+        },
+        {
+          "title": "Tense and negation",
+          "body": "A suggested rewrite follows the original sentence's tense and keeps its negation, so an argument is not quietly moved into the past or stripped of a “not”. Read it anyway before accepting: emphasis can shift even when tense and negation are kept."
+        }
+      ]
+    },
+    {
+      "id": "false-positive-boundaries",
+      "title": "False-positive boundaries and the status of the share",
+      "body": "The checker is deliberately conservative, and three constructions a reader might suspect are left alone. Adjectives: in “The road is crowded”, “is” links the road to a word describing its state, with no action and no agent. Progressive: in “The team is reviewing the budget”, “is reviewing” is be plus an -ing form, and the team does the reviewing. Active perfect: in “The team has reviewed the budget”, “has reviewed” uses a past participle with “have” as auxiliary, and the team still does the reviewing.\n\nBecause a rule-based active voice checker decides by form, the share is an estimate, not a measurement. A rare passive can slip through, and an unusual adjectival construction can be marked. Read the share as an estimate and the flags as evidence. A passive that suits the sentence can stay: the checker never requires a change, and rejecting a flag is a legitimate outcome.",
+      "items": [
+        {
+          "title": "Why conservative is worth it",
+          "body": "A checker that flagged every “is” would bury you in false positives and teach you to ignore the real ones. Leaving adjectives, progressives and active perfects alone costs a rare missed passive but keeps the flags worth reading."
+        }
+      ]
+    },
+    {
+      "id": "classroom-and-editor-workflow",
+      "title": "From a comment to a clean draft: the classroom and editor loop",
+      "body": "Most people arrive at this active voice checker holding a comment: “use more active voice” in the margin, an editor's note, or a class rubric that lists active voice as a criterion. The loop that answers the comment has four stops: read the share, walk each flag, decide per sentence, then export the draft you will actually submit.\n\nThe share tells you how much of the passage runs without a passive span; the flags tell you which sentences the comment is about. Working flag by flag gives you a per-sentence decision you can explain — to a supervisor, an editor or yourself — naming the sentences you changed and the ones you kept, and why. The export then puts the result back into your own document, so the loop closes where the draft lives.",
+      "items": [
+        {
+          "title": "In a writing class",
+          "body": "Bring three things to a conference: the flags you accepted, the flags you rejected with a reason, and the share before and after. Explaining a kept passive — a linking verb, an unknown doer, a method convention — is the skill the note is asking for."
+        },
+        {
+          "title": "In an editorial or academic pass",
+          "body": "Work the flags in order and ask, for each one, whether the reader needs the actor. When the by phrase names a body that matters to the reader, accepting puts it in the subject position; when it names a body the reader already knows, the rewrite can read as padding."
+        },
+        {
+          "title": "Where the companion pages fit",
+          "body": "For checks inside Microsoft Word — proofing language, the passive style option and readability statistics — use the guide to [checking passive voice in Word](/passive-voice-word/). For a pass that starts from the passive sentences themselves, open the [main Passive Voice Checker](/) and work the flags there. Come back to this page when the question is how much of the draft is active."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-export",
+      "title": "Nothing leaves the tab, and the export carries no markup",
+      "body": "The check runs in this page tab. Your text is processed there and nothing is uploaded: there is no sign-in, no server round trip carrying your prose, and no copy waiting after you close the tab. For unpublished chapters, thesis drafts or anything under embargo, that means the document has not left your machine.\n\nExport is the other half. Once you have decided on the flags, copy the result or download it as a file; the text leaves as plain text with no markup — no highlight spans, no ids, no explanation text. What lands in Word, Google Docs or a submission box is the prose you see, so the checker's formatting never travels with your draft.\n\nThe tool is free: the check, the review panel and the export all sit in this page, with no account and no paid tier.",
+      "items": [
+        {
+          "title": "Copy or download?",
+          "body": "Both give the same text. Copy puts the finished draft on your clipboard for pasting straight back into the document; download saves a file to keep with the draft. Either way, glance at any sentence where an agent was prompted and left blank — that is where your own edit matters most."
+        }
+      ]
+    },
+    {
+      "id": "check-your-draft",
+      "title": "Check your draft",
+      "body": "Paste your draft into the checker at the top of this page — or load the mixed sample first if you want to see the tally and the flags on known text. Read the share as a check, review each flag on its merits, accept only the rewrites that beat the original sentence, then copy the result. That is the whole pass."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why are sentences the denominator instead of words?",
+      "answer": "Because the unit you revise is the sentence. An active voice checker that counted words would change its figure every time a sentence grew longer, whether or not the voice changed. One sentence counts once, in the numerator or the denominator, and the formula section above shows the division."
+    },
+    {
+      "question": "Is “The draft is ready” counted as an active sentence?",
+      "answer": "No. It is a linking verb plus an adjective — neither active nor passive — so it is left unflagged and lands among the sentences with no passive span. The figure therefore reads as “sentences without a passive span”, not “active-voice percentage”; count the linking sentences separately before quoting it."
+    },
+    {
+      "question": "Is my text uploaded or stored anywhere?",
+      "answer": "No. The check runs in your browser tab, with no upload step, no sign-in, and nothing kept after you close the tab. Unpublished work can go in as it is."
+    },
+    {
+      "question": "Does it rewrite the draft automatically?",
+      "answer": "No. Each flag gets a proposed rewrite for that sentence and changes nothing until you accept it. There is no whole-draft rewrite button, and a sentence with no by phrase gets a prompt for the subject rather than a guessed one."
+    },
+    {
+      "question": "When is keeping a passive the right call?",
+      "answer": "When the doer is unknown or does not matter to the reader, when the doer is obvious from the surrounding sentences, when the object is the topic carrying the paragraph forward, or when your field expects it — methods sections in lab reports are the usual example. Rejecting the flag keeps your sentence exactly as written."
+    },
+    {
+      "question": "Is there a limit on how much text I can check?",
+      "answer": "No character counter or cap stands in the way; paste a single paragraph or a long chapter. Long documents are easier a section at a time, so each pass ends with its own exported draft."
+    }
+  ]
+}

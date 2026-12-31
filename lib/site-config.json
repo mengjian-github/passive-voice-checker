@@ -165,6 +165,17 @@
       "navLabel": "Passive voice in Word",
       "lastModified": "2026-12-30",
       "canonical": "/passive-voice-word/"
+    },
+    {
+      "path": "/active-voice-checker/",
+      "contentKey": "active-voice-checker",
+      "role": "tool_variant",
+      "title": "Active Voice Checker – Verify Active Sentences Free",
+      "description": "Check how many sentences use active voice, review confirmed subject-verb pairs and passive spans, and edit rewrites locally without uploads.",
+      "index": true,
+      "navLabel": "Active Voice Checker",
+      "lastModified": "2026-12-31",
+      "canonical": "/active-voice-checker/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "Passive voice in Word",
       "href": "/passive-voice-word/"
+    },
+    {
+      "label": "Active Voice Checker",
+      "href": "/active-voice-checker/"
     }
   ],
   "navGroups": [],
@@ -1040,6 +1055,10 @@
         {
           "label": "Passive voice in Word",
           "href": "/passive-voice-word/"
+        },
+        {
+          "label": "Active Voice Checker",
+          "href": "/active-voice-checker/"
         }
       ]
     },

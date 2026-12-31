@@ -40,7 +40,8 @@ export default function PassiveVoiceWordPage({ route }: { route?: { path?: strin
         ) : null}
         <Section id="related-pages" title="Related pages">
           <p>
-            Check a paragraph from Word in the <a href="/">Passive Voice Checker</a>, or tell us about a flag on the <a href="/contact/">contact page</a>.
+            Check a paragraph from Word in the <a href="/">Passive Voice Checker</a>, measure how much of a draft is already active in the{" "}
+            <a href="/active-voice-checker/">Active Voice Checker</a>, or tell us about a flag on the <a href="/contact/">contact page</a>.
           </p>
         </Section>
         {guide.ctas && guide.ctas.length ? (
