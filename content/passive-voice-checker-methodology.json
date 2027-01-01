@@ -1,0 +1,135 @@
+{
+  "title": "Passive Voice Checker Methodology – How the Check Works",
+  "description": "See how this passive voice checker works: local be or get plus past participle detection, worked examples, false-positive limits and clean text export.",
+  "h1": "Passive Voice Checker Methodology",
+  "heroText": "Passive Voice Checker is a heuristic reader of English prose, not an oracle. This page sets out exactly how it decides which sentences to put in front of you: the local pattern for a form of be or get, the participle lexicon that lets an irregular form count, the four constructions it reads, and the cases it deliberately leaves alone. You will also see one pasted paragraph move through the review and the clean plain-text export, and where the method's honest limits lie. Nothing you paste is uploaded anywhere.",
+  "ctas": [
+    {
+      "label": "Open the Passive Voice Checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Check passive voice in Word",
+      "href": "/passive-voice-word/"
+    },
+    {
+      "label": "Compare the active voice checker",
+      "href": "/active-voice-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-method",
+      "title": "The method in one paragraph",
+      "body": "The checker reads a sentence for a form of be or get (am, is, are, was, were, be, being, been, get, gets, got, gotten, getting) followed by a past participle, using a local pattern plus a lexicon of irregular participles (written, sent, taken and the rest) so that irregular forms are not missed. Both parts of that rule run in the page; no text leaves the page. A sentence that does not present the pattern is left unmarked rather than guessed at. The explanation you see afterwards is generated from the match, not from a service call: which auxiliary was found, which participle followed it, and which agent (if any) is present.\n\nA passive voice checker methodology needs to be legible, because what it misses and what it flags are equally useful to a writer. The rest of this page walks the reader through that judgement, construction by construction, with worked examples and explicit exclusions. A clean report therefore means neither a score to win nor a promise that no sentence could be improved, only that the pattern did not fire there. Below you will find the four constructions it can recognise and, later on, the kinds of sentence it cannot: adjectives, linking verbs, quotations, and noun phrases that sit between the auxiliary and the participle."
+    },
+    {
+      "id": "four-constructions",
+      "title": "The four passive constructions it reads",
+      "body": "Each construction below gives two plain passive-to-active pairs, so the transformation is visible before any tool touches the sentence. The pairs are illustrative rewrites, not button clicks; the checker offers them, and you decide. Every active version keeps the original tense and, where an agent is stated, the original agent. Where no agent is stated, the active version is a prompt to supply one rather than an invented subject.",
+      "items": [
+        {
+          "title": "Modal passive",
+          "body": "A modal (can, could, will, would, should, must, may, might) sits before be + participle. “The contract must be signed by both parties” → “Both parties must sign the contract.” “Further samples will be tested in the lab” → “The lab will test further samples.” The modal stays a modal; the participle becomes a finite verb carrying it."
+        },
+        {
+          "title": "Progressive passive",
+          "body": "A form of be + being + participle describes an action in progress. “The bridge is being repaired by a local crew” → “A local crew is repairing the bridge.” “The results are being checked by the editor” → “The editor is checking the results.” The -ing stays on be, now on the verb that does the work."
+        },
+        {
+          "title": "Perfect passive",
+          "body": "A form of have + been + participle places the action earlier than the sentence's present. “The manuscript has been submitted by the author” → “The author has submitted the manuscript.” “The data had been collected before the freeze” → “The team had collected the data before the freeze” (the agent here is supplied by the writer, not by the tool). The perfect timing survives in the active version."
+        },
+        {
+          "title": "Get-passive",
+          "body": "Get + participle is the informal passive. “The locks got replaced last week” → “Someone replaced the locks last week” (or, if it was the landlord: “The landlord replaced the locks last week”). “My draft got rejected by two journals” → “Two journals rejected my draft.” The get-passive often marks an unwanted event, so the active version should keep that sting rather than neutralise it."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "One paragraph through the live checker",
+      "body": "Paste this paragraph into the checker at the top of the page:\n\nThe report was written by the intern. The figures are being verified. A decision will be made tomorrow. It has been sent. She is happy. They are running.\n\nSix sentences go in. The checker highlights “was written”, “are being verified”, “will be made” and “has been sent” as candidates, and leaves “She is happy.” and “They are running.” unmarked, because in each the be-verb is followed by an adjective or a present participle rather than a past participle. The highlight sits over the passive span only, so “by the intern” and “tomorrow” stay plain text.\n\nSelect a highlighted sentence, or move through them with the keyboard, and the explanation opens beside it. For “The figures are being verified”, it reads the construction as a progressive passive, names the auxiliary “are”, the participle “verified”, and notes that no agent is stated. The rewrite field shows a candidate active version, which you can edit in place. Accepting replaces the sentence in the working text; rejecting keeps the original; undo reverts the last decision. When every candidate has been dealt with, the export writes the text you have left as plain text, with no markup, so pasting it elsewhere does not carry your highlights or the explanations with it. If the explanation does not match the sentence you see, treat it as a signal to re-read the construction rather than to trust the label."
+    },
+    {
+      "id": "honest-boundaries",
+      "title": "What it leaves unmarked, and what it refuses to invent",
+      "body": "The checker cannot know whether a sentence is passive; it knows whether the be-or-get pattern is present. Three sentences in common use should therefore stay unmarked, and this site's regression cases check that they do. “She is happy.” contains is but governs an adjective: happy describes she, and there is no action being done to anyone. “They are running.” contains are but running is a present participle in progressive aspect, an active action, not a past participle. “Maya wrote it.” is a plain active sentence with no auxiliary before the verb; there is nothing for the pattern to match.\n\nThe opposite rule matters as much. Where a passive has no stated agent — “It has been sent.” — the checker flags the construction and says so, and never fills in a subject. It has no way to know who sent it, and a guessed “Someone has sent it.” would be a silent edit to the fact of the paragraph. If the agent is elsewhere in your notes, you supply it; if it is genuinely unknown, keeping the passive may be the honest sentence.",
+      "items": [
+        {
+          "title": "Why an agentless passive can be the right sentence",
+          "body": "Academic and official prose often leaves the agent out on purpose: the process is the subject, and the actor is either obvious or irrelevant. “The samples were heated to 40 °C” does not need to tell the reader who held the pipette. When the checker flags such a sentence, the question is whether the missing agent would help the reader. If not, rejecting the suggestion is the correct review decision."
+        }
+      ]
+    },
+    {
+      "id": "sentence-by-sentence-review",
+      "title": "The tally and the one-sentence-at-a-time review",
+      "body": "The review is deliberately sentence-level. The checker shows a count of the sentences it has flagged in the text you pasted, and the count is a tally of matches, not a readability grade or a pass mark. It tells you how many sentences the method wants you to look at; it does not tell you what to do with them.\n\nEach flagged sentence is handled in turn. It is highlighted in the text; the explanation next to it is reachable by keyboard as well as by pointer; the rewrite is editable in place; and the sentence moves to accepted, rejected, or undone if you change your mind. Nothing is applied in bulk. When the review is complete, the export produces plain text only, so the reviewed prose can go back into Word or a submission field without the checker's marks. The one-sentence-at-a-time rhythm is what keeps a passive voice checker methodology honest: a decision is made for every match, by the writer who knows the paragraph.",
+      "items": [
+        {
+          "title": "Rejecting is a review outcome, not a failure",
+          "body": "A rejected suggestion means you looked at the sentence and chose to keep it. The review has still been done, and the export contains your text as you decided it."
+        }
+      ]
+    },
+    {
+      "id": "false-positives",
+      "title": "False positives and edge cases",
+      "body": "A heuristic will meet sentences that look like the pattern and are not. These are the cases a writer is most likely to see, with the question to ask in each.",
+      "items": [
+        {
+          "title": "Adjectival participles",
+          "body": "“The door is locked.” / “The results are mixed.” Here the participle behaves as an adjective describing a state. Ask whether the sentence could take “by …” meaningfully: “The door is locked by the caretaker” reads oddly as a state, so treat it as description first."
+        },
+        {
+          "title": "Linking verbs with a participle",
+          "body": "“The room felt crowded.” / “The essay seemed rushed.” Felt and seemed are linking verbs, and the participle describes the subject. Ask whether an action is being performed on the subject; if the verb is not be or get at all, the pattern should not fire."
+        },
+        {
+          "title": "Quotations and cited wording",
+          "body": "“The statute states that the application ‘shall be made in writing’.” The quoted phrase is the law's wording, not your prose. Ask whether the wording is fixed by its source. If so, leave it, and note that the checker cannot know a quotation is a quotation."
+        },
+        {
+          "title": "Long noun phrases before the be verb",
+          "body": "“A full list of the items that were ordered was sent.” Two be-verbs sit close together, and the first belongs to a relative clause. Ask which noun the participle actually attaches to by reading the clause boundary; the second was sent is the passive the sentence really turns on."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-next-steps",
+      "title": "A heuristic reading, not a guarantee",
+      "body": "What this page describes is a heuristic reading of English. A passive voice checker methodology can be explained, reviewed, and checked against examples, and this one is; it cannot promise that every passive sentence in your draft was found, nor that every sentence it lists should change. Use the count and the explanations as a prompt for your own reading. If a suggestion looks wrong to you, reject it and move on.\n\nThe checker is free, runs in your browser, and needs no sign-up. If your draft lives in Microsoft Word and you want to know how that program's own check compares, see the guide to checking passive voice in Word. If you want the mirror-image review — sentences that are clearly active and could carry more precision — the active voice checker on this site takes the same pasted text from the other direction."
+    },
+    {
+      "id": "judging-adjectival-participles",
+      "title": "Judging an adjectival participle against a true passive",
+      "body": "The hardest false positive to settle by eye is a participle that has stopped describing an action and started describing a state. The pattern is the same either way — a form of be plus a past participle — so the checker flags it and leaves the judgement to you. What separates them is whether you can ask \"by whom?\" and get a sensible answer.\n\n- \"The door was closed by the wind.\" — an event with an actor. Passive; the active rewrite is \"The wind closed the door.\"\n- \"The door was closed when we arrived.\" — a condition, not an event. Adding an agent gives an absurd sentence, so leave it unmarked and reject the flag.\n- \"She is interested in the results.\" — the participle takes its own preposition, not an agent. State, not passive.\n- \"Two sample boxes were stored in the freezer.\" — still an event even though no one wrote the actor down; the missing agent is worth flagging, not inventing.\n\nA quick test that resolves most of these: try inserting \"by someone\" after the participle. If the sentence still reads naturally, treat it as passive; if the insertion produces nonsense or changes the meaning, it is an adjective or a resulting state and the flag can be rejected. This is exactly the kind of call a passive voice checker methodology hands back to the writer instead of settling with a percentage score.\n\nOne more wrinkle worth knowing: the same participle can sit in either role depending on the sentence around it. \"The window was broken\" is passive in a report of an incident and adjectival in a description of a room. Only the surrounding words tell you which, which is why the review is sentence-by-sentence and why the checker never marks a sentence as wrong — it marks it as worth a look."
+    },
+    {
+      "id": "linking-verbs-and-quotations",
+      "title": "Linking verbs, quotations and long noun phrases before the verb",
+      "body": "Three edge cases come up often enough in real drafts to deserve their own note, because each one produces a flag that a careful writer will reject for a different reason.\n\nLinking verbs. A copula that joins a subject to a description is not a passive, even when a participle follows it. \"The instructions are confusing\" and \"The room got quiet\" both match the be-or-get pattern, and neither has an actor hiding in it. If the word after the verb fails the \"by whom?\" test, it is describing the subject rather than reporting an action.\n\nQuotations. A quoted sentence keeps its original grammar, so a passive inside quotation marks is reported rather than used. If you are citing a source verbatim, leave the quote as it stands and correct only your own prose around it. The checker cannot tell a quotation from your own sentence, so this is a decision you make at the review step — accept the flag on your own text, reject it on the quote.\n\nLong noun phrases before the verb. When a subject is a heavy noun phrase, the auxiliary can end up far from the participle, and the pattern reads cleanly even though the sentence is doing something else. \"The set of recommendations that the committee reviewed was adopted\" is a genuine passive, but \"The set of figures that the committee reviewed was expanding\" is not — the second verb is progressive, and the participle belongs to a clause nested inside the subject. Read to the end of the clause before accepting a flag on a long subject; if the participle sits inside the noun phrase rather than after the main verb, reject.\n\nA passive voice checker methodology that skipped these cases would look precise and behave badly. Keeping the sentence-level review in front of you is what makes the heuristic usable: you see the flag, you read the sentence, and you decide."
+    },
+    {
+      "id": "when-the-checker-is-wrong",
+      "title": "When the reading is wrong, and what to do about it",
+      "body": "A heuristic can be wrong in two directions, and both are worth recognising so you do not over-trust the tally.\n\nMissed passives. A passive with no be or get in it — a past participle used as a reduced clause, or a passive buried inside a longer construction — will not be flagged, because the pattern is not there to match. Read your own draft once for sentences whose actor is missing even though no flag appeared. The tally counts what the checker saw, not what is in the paragraph.\n\nOver-flagged sentences. Expect a handful of adjectival participles, linking verbs and quotations in any long draft, as the sections above describe. Reject them at the review step; the rejection is part of the record, and the sentence stays exactly as you wrote it.\n\nIf the same kind of sentence keeps getting flagged in your work, that is a useful signal about your own habits rather than a bug to argue with. A passive voice checker methodology built on a local pattern and an irregular participle lexicon is transparent about what it matches, so you can predict a flag before you see it.\n\nWhat the checker will not do is guess an agent. \"It has been sent.\" stays flagged with the agent noted as missing, and the rewrite field is left for you to fill or to decline. Editing the rewrite to add a subject you cannot support from the surrounding text would change the meaning of your draft, and the tool has no way to know whether that is right.\n\nWhen you want a second view, the free home checker runs the same reading with no sign-up, and the Word guide and the active voice checker cover the rewrite side. This passive voice checker methodology is published so the judgement stays yours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the checker not catch?",
+      "answer": "It does not catch passives built without be or get (rare, but they exist), and it will not reliably separate an adjectival participle from a true passive where the same form serves both. It also treats quoted wording as ordinary text, because it cannot tell a quotation from your own prose."
+    },
+    {
+      "question": "Why can a sentence be passive without an agent?",
+      "answer": "A passive can omit the agent on purpose: when the action or the result is the point, or when the actor is unknown or obvious. “The samples were heated” is a complete passive sentence with no by-phrase, and the checker flags it while leaving the agent to you."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No. The match runs in the page, and nothing you paste is sent to a server. The export writes a plain-text file in your browser session."
+    }
+  ]
+}

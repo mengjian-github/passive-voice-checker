@@ -54,7 +54,7 @@ export default function ActiveVoiceCheckerPage({ route }: { route?: { path?: str
           <Section id="related-pages" title="Related pages">
             <p>
               For the opposite pass, sentence by sentence, open the <a href="/passive-voice-word/">guide to checking passive voice in Word</a>,
-              the main <a href="/">Passive Voice Checker</a>, or tell us about a flag on the <a href="/contact/">contact page</a>.
+              the main <a href="/">Passive Voice Checker</a>, read the <a href="/passive-voice-checker-methodology/">checker methodology</a> for how flags are decided, or tell us about a flag on the <a href="/contact/">contact page</a>.
             </p>
           </Section>
           {closing ? (

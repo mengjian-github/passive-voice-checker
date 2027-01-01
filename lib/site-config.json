@@ -176,6 +176,17 @@
       "navLabel": "Active Voice Checker",
       "lastModified": "2026-12-31",
       "canonical": "/active-voice-checker/"
+    },
+    {
+      "path": "/passive-voice-checker-methodology/",
+      "contentKey": "passive-voice-checker-methodology",
+      "role": "article",
+      "title": "Passive Voice Checker Methodology – How the Check Works",
+      "description": "See how this passive voice checker works: local be or get plus past participle detection, worked examples, false-positive limits and clean text export.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2027-01-01",
+      "canonical": "/passive-voice-checker-methodology/"
     }
   ],
   "nav": [
@@ -188,10 +199,14 @@
       "href": "/passive-voice-word/"
     },
     {
-      "label": "Active Voice Checker",
-      "href": "/active-voice-checker/"
-    }
-  ],
+        "label": "Active Voice Checker",
+        "href": "/active-voice-checker/"
+      },
+      {
+        "label": "Methodology",
+        "href": "/passive-voice-checker-methodology/"
+      }
+    ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -1059,6 +1074,10 @@
         {
           "label": "Active Voice Checker",
           "href": "/active-voice-checker/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/passive-voice-checker-methodology/"
         }
       ]
     },

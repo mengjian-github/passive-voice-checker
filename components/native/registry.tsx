@@ -11,6 +11,7 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import PassiveVoiceWordPage from "./PassiveVoiceWordPage";
 import ActiveVoiceCheckerPage from "./ActiveVoiceCheckerPage";
+import PassiveVoiceCheckerMethodologyPage from "./PassiveVoiceCheckerMethodologyPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,5 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/passive-voice-word/": PassiveVoiceWordPage,
   "/active-voice-checker/": ActiveVoiceCheckerPage,
+  "/passive-voice-checker-methodology/": PassiveVoiceCheckerMethodologyPage,
 };
 
