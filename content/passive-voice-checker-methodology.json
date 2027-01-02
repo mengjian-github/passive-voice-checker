@@ -129,7 +129,7 @@
     },
     {
       "question": "Is my text uploaded anywhere?",
-      "answer": "No. The match runs in the page, and nothing you paste is sent to a server. The export writes a plain-text file in your browser session."
+      "answer": "No. The match runs in the page, and nothing you paste is sent to a server. The export writes a plain-text file in your browser session. For a fuller walk-through of what the site does and does not keep, see [passive voice checker privacy](/passive-voice-checker-privacy/)."
     }
   ]
 }
