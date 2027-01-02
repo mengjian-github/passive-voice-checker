@@ -1,0 +1,74 @@
+{
+  "title": "Passive Voice Checker Privacy – Is Your Text Stored or Uploaded?",
+  "description": "Passive voice checker privacy, answered plainly: the text you paste is never stored or uploaded. Detection runs entirely in your browser, and no account is needed.",
+  "h1": "Passive Voice Checker Privacy: Your Text Is Never Stored or Uploaded",
+  "heroText": "This page answers the one question most people ask before using a free checker: is what I paste kept anywhere? No. Passive Voice Checker stores nothing, uploads nothing, and requires no account. The passive detection runs entirely in your browser, on your own device, and your text disappears the moment you close or reset the page. Below is exactly how that works, and where the honest limits of the promise lie.",
+  "ctas": [
+    {
+      "label": "Try the free Passive Voice Checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the full privacy policy",
+      "href": "/privacy/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "is-my-text-stored",
+      "title": "Is my text stored anywhere?",
+      "body": "No. The text you paste into the checker exists only in the memory of the browser tab you have open. It is not written to a database, not written to a file on a server, and not kept in any queue for later review. When you reset the tool or close the tab, the text is gone. There is no copy on our side that a deletion request could remove, because no deletion request is ever needed — there is nothing stored that a deletion request could remove."
+    },
+    {
+      "id": "is-my-text-uploaded",
+      "title": "Is my text uploaded to a server?",
+      "body": "No. The checker never sends your pasted draft anywhere. The passive detection, the rewrite previews, the accept-or-reject decisions, and the clean-text export all run locally in your browser, in the code delivered with the page (the detection engine is lib/passive-engine.ts, plain client-side code with no network calls and no storage). You can confirm this yourself: open your browser's network tools while checking a draft, and you will see no request carrying your text. The tool works even if you go offline after the page has loaded."
+    },
+    {
+      "id": "how-local-detection-works",
+      "title": "How the local detection works",
+      "body": "The checker reads your sentences for a form of be or get followed by a past participle, using a local pattern plus a small lexicon of irregular participles so that forms like written and sent are not missed. Every part of that judgement happens on your device: the sentence splitting, the matching, the highlighted spans, and the explanation text are all produced in the page itself. A full account of the method, with worked examples and its known limits, is on the [methodology page](/passive-voice-checker-methodology/)."
+    },
+    {
+      "id": "accounts-and-sign-up",
+      "title": "No account, no sign-up, no paste history",
+      "body": "The checker is free and needs no account, email address, or sign-up of any kind. Because there is no account, there is also no paste history attached to one: the site cannot show you what you checked yesterday, because it never saw what you checked at all. If you are reviewing a confidential draft — an unpublished manuscript, a legal paragraph, a client's text — the local design means the draft stays on your machine for the whole review."
+    },
+    {
+      "id": "what-is-collected",
+      "title": "What the site itself does and does not collect",
+      "body": "Like any website, this one is served through a hosting provider that records standard technical logs — IP addresses, requested pages, timestamps — to run and secure the site. Those logs record that a page was requested; they do not record what you typed or pasted into it. The full legal detail is in the [privacy policy](/privacy/), and the [cookie notice](/cookies/) lists what, if anything, is set on your device."
+    },
+    {
+      "id": "try-it-free",
+      "title": "Try the free checker",
+      "body": "The simplest way to test the privacy promise is to use the tool. Open the free [Passive Voice Checker](/), paste a paragraph, and watch each likely passive be marked in place with a plain-English reason and an editable active rewrite. Nothing leaves your browser while you do it — you can disconnect from the network after the page loads and the check still works. When you are done, the export writes clean plain text with no highlights or explanations carried along."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the passive voice checker store the text I paste?",
+      "answer": "No. Your text lives only in the open browser tab and is never written to a server, a database, or a file. Resetting the tool or closing the tab discards it completely."
+    },
+    {
+      "question": "Where does the passive detection actually run?",
+      "answer": "Entirely in your browser, on your device. The detection engine ships with the page as client-side code, makes no network calls, and does no storage, which is why the checker keeps working offline once loaded."
+    },
+    {
+      "question": "Do I need an account to use the checker?",
+      "answer": "No. The checker is free with no sign-up, no email, and no paste history. Because there is no account, there is nothing to attach your drafts to, and nothing of yours to delete later."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Passive Voice Checker Privacy: Your Text Is Never Stored or Uploaded",
+    "url": "https://passivevoicechecker.org/passive-voice-checker-privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passive Voice Checker",
+      "url": "https://passivevoicechecker.org/"
+    }
+  }
+}
