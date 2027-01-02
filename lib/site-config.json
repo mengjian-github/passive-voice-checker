@@ -178,6 +178,17 @@
       "canonical": "/active-voice-checker/"
     },
     {
+      "path": "/passive-voice-checker-privacy/",
+      "contentKey": "passive-voice-checker-privacy",
+      "role": "article",
+      "title": "Passive Voice Checker Privacy – Is Your Text Stored?",
+      "description": "Does this passive voice checker store or upload your text? No — detection runs locally in your browser, nothing is saved or sent to a server. Read how it works and try the free tool.",
+      "index": true,
+      "navLabel": "Privacy of the checker",
+      "lastModified": "2027-01-01",
+      "canonical": "/passive-voice-checker-privacy/"
+    },
+    {
       "path": "/passive-voice-checker-methodology/",
       "contentKey": "passive-voice-checker-methodology",
       "role": "article",
